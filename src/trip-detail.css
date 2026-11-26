@@ -1,0 +1,649 @@
+@font-face {
+  font-family: Ranberg;
+  src: url('/assets/fonts/ranberg-web.woff') format('woff');
+  font-display: swap;
+}
+@font-face {
+  font-family: ReislustTrip;
+  src: url('/assets/fonts/reislust-web.woff') format('woff');
+  font-display: swap;
+}
+
+/* Scoped styles for /egipto-en-grupo and /amazonas-en-grupo */
+.trip-page {
+  --cream: #ebe5d5;
+  --ink: #231c17;
+  --gold: #dea133;
+  --wine: #7c1930;
+  --blue: #5c96a5;
+  --olive: #6b7958;
+  --forest: #183018;
+  --petrol: #0e2a34;
+  --ochre: #a9914e;
+  --clay: #c5420f;
+  --brown: #48201a;
+  --display: Ranberg, ReislustTrip, sans-serif;
+  --body: Ranberg, ReislustTrip, sans-serif;
+  --note: ReislustTrip, sans-serif;
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 20px/1.6 var(--body);
+}
+html:has(.trip-page) { scroll-padding-top: 90px; }
+.trip-page .page { max-width: 1600px; overflow: clip; container-type: normal; }
+.trip-page .page > header,
+.trip-page .page > main,
+.trip-page .page > footer { --u: 1px; }
+.trip-page button, .trip-page a { -webkit-tap-highlight-color: transparent; }
+.trip-page main h1, .trip-page main h2, .trip-page main h3 { font-family: var(--display); font-weight: 400; line-height: 1.1; letter-spacing: -.025em; }
+.trip-page main h1 { font-size: clamp(76px, 8.5vw, 124px); }
+.trip-page main h2 { font-size: clamp(40px, 4.6vw, 64px); }
+.trip-page main h3 { font-size: 32px; }
+.trip-page main p + p { margin-top: 20px; }
+.trip-page main blockquote, .trip-page main dl, .trip-page main dd { margin: 0; }
+.trip-page ::selection { background: var(--gold); color: var(--ink); }
+.trip-page .wrap { width: min(1280px, calc(100% - 112px)); margin-inline: auto; position: relative; z-index: 1; }
+.trip-page main .eyebrow { font: 14px/1.5 var(--note); letter-spacing: .025em; margin-bottom: 18px; }
+
+/* Shared header harmonized with /viajes-en-grupo */
+.trip-page .site-header { height: 112px; background: var(--cream); isolation: isolate; font-family: var(--mono); }
+.trip-page .site-header:before { content: ''; position: absolute; inset: 0; background: url('/assets/brand/paper.webp') center/450px; mix-blend-mode: multiply; opacity: .22; z-index: -1; }
+.trip-page .brand { left: 48px; top: 8px; width: 220px; }
+.trip-page .brand img { height: 68px; object-fit: contain; }
+.trip-page .brand span { font-size: 15px; margin-top: 4px; font-family: var(--display); }
+.trip-page .site-header nav { top: 32px; right: 48px; width: 530px; padding: 0 14px 15px; }
+.trip-page .site-header nav a { font-size: 15px; min-height: 32px; }
+.trip-page .site-header nav a[aria-current] { text-decoration: underline; }
+.trip-page .site-header nav:after { height: 2px; }
+
+/* Two-layer magazine torn paper transitions between sections */
+.trip-page .section-paper { position: relative; isolation: isolate; background: var(--surface, var(--cream)); }
+.trip-page .section-paper::before {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: 0;
+  width: 100%;
+  height: 19px;
+  background: var(--surface, var(--cream));
+  -webkit-mask: url('/assets/edges/story.svg') center / 100% 100% no-repeat;
+  mask: url('/assets/edges/story.svg') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 -2.2px 0 #f3e5c8);
+  z-index: 3;
+  pointer-events: none;
+}
+.trip-page .gallery::before,
+.trip-page .price-section::before,
+.trip-page .faq-section::before {
+  filter: drop-shadow(0 -1.5px 0 rgba(35, 28, 23, .14));
+}
+.trip-page .faq-section::before { display: none; }
+.trip-page .section-paper::after { content: ''; position: absolute; inset: 0; background: url('/assets/brand/paper.webp') center / 580px; opacity: .13; mix-blend-mode: multiply; pointer-events: none; z-index: 0; }
+
+.trip-page.egipto { --theme: var(--wine); --highlight: var(--gold); --map-surface: var(--blue); }
+.trip-page.amazonas { --theme: var(--forest); --highlight: var(--gold); --map-surface: var(--blue); }
+
+/* Reusable vintage creased masking tape & non-stretching 4-sided torn paper sheets */
+.trip-page .sheet-tape {
+  position: absolute;
+  width: 118px;
+  height: 26px;
+  background: url('/assets/brand/collage-tape.png') center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 1px 2px rgba(35, 28, 23, .24));
+}
+.trip-page .torn-sheet-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--sheet-bg, var(--cream)) url('/assets/brand/paper.webp') center / 420px;
+  background-blend-mode: multiply;
+  -webkit-mask:
+    url('/assets/edges/sheet-top.svg') top / 100% 15px no-repeat,
+    linear-gradient(#000, #000) center / 100% calc(100% - 24px) no-repeat,
+    url('/assets/edges/sheet-bottom.svg') bottom / 100% 15px no-repeat;
+  mask:
+    url('/assets/edges/sheet-top.svg') top / 100% 15px no-repeat,
+    linear-gradient(#000, #000) center / 100% calc(100% - 24px) no-repeat,
+    url('/assets/edges/sheet-bottom.svg') bottom / 100% 15px no-repeat;
+}
+
+/* Hero */
+.trip-page .hero { height: auto; --surface: var(--theme); background: var(--surface); background-image: none; color: var(--cream); padding: 26px 0 82px; }
+.trip-page .hero::before { -webkit-mask-image: url('/assets/edges/hero.svg'); mask-image: url('/assets/edges/hero.svg'); }
+.trip-page .hero-bottom-tear {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 20px;
+  background: var(--cream);
+  -webkit-mask: url('/assets/edges/story.svg') center / 100% 100% no-repeat;
+  mask: url('/assets/edges/story.svg') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 -2.2px 0 #f3e5c8);
+  z-index: 3;
+  pointer-events: none;
+}
+.trip-page .back-link { font-size: 16px; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.trip-page .back-link:hover { text-decoration: underline; }
+.trip-page .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center; padding: 28px 0 60px; }
+.trip-page .hero-copy { position: static; left: auto; top: auto; padding-top: 10px; }
+.trip-page .hero-copy .eyebrow { color: var(--highlight); }
+.trip-page .hero-copy h1 { line-height: 1.02; margin-left: 0; -webkit-text-stroke: 0; letter-spacing: -.025em; }
+.trip-page .hero-copy h1 > span { display: block; width: auto; transform: none; font-size: .62em; color: var(--highlight); margin-top: 5px; }
+.trip-page .hero-subtitle { font: 29px/1.25 var(--display); letter-spacing: -.01em; margin-top: 25px; max-width: 440px; }
+.trip-page .hero-intro { margin-top: 20px; max-width: 490px; font-size: 20px; line-height: 1.55; }
+.trip-page main .button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 13px 28px;
+  color: var(--ink);
+  background: var(--gold) url('/assets/brand/paper.webp') center / 300px;
+  background-blend-mode: multiply;
+  font: 400 18px/1.5 var(--body);
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  clip-path: polygon(0 4%, 14% 0, 34% 3%, 58% 0, 82% 3%, 100% 1%, 99% 46%, 100% 96%, 81% 100%, 55% 97%, 28% 100%, 1% 97%, 0 52%);
+  transition: transform .18s ease, filter .18s ease;
+}
+.trip-page main .button:hover { transform: translateY(-2px); filter: drop-shadow(0 4px 6px rgba(35, 28, 23, .22)); }
+.trip-page .hero .button { margin-top: 30px; }
+
+/* Antique hand-torn Polaroid photo frames + vintage creased masking tape */
+.trip-page .hero-collage { min-height: 445px; position: relative; display: flex; align-items: center; }
+.trip-page .photo {
+  position: relative;
+  aspect-ratio: 400 / 360;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+  isolation: isolate;
+  filter: drop-shadow(0 6px 14px rgba(23, 20, 13, .26)) drop-shadow(0 1px 3px rgba(23, 20, 13, .16));
+}
+.trip-page .photo::before {
+  content: '';
+  position: absolute;
+  width: 34%;
+  height: 26px;
+  top: -11px;
+  left: 31%;
+  background: url('/assets/brand/collage-tape.png') center / 100% 100% no-repeat;
+  opacity: .95;
+  transform: rotate(-7deg);
+  clip-path: none;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(35, 28, 23, .22));
+}
+.trip-page .photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/assets/brand/polaroid-landscape.png') center / 100% 100% no-repeat;
+  pointer-events: none;
+  z-index: 2;
+}
+.trip-page .photo-surface {
+  position: absolute;
+  left: 2.8%;
+  right: 2.8%;
+  top: 2.8%;
+  bottom: 15.2%;
+  aspect-ratio: auto;
+  overflow: hidden;
+  z-index: 1;
+}
+.trip-page .photo-surface img { width: 100%; height: 100%; object-fit: cover; }
+.trip-page .photo-empty {
+  width: 100%;
+  height: 100%;
+  background: #e9dec8 url('/assets/brand/paper.webp') center / 340px;
+  background-blend-mode: multiply;
+  box-shadow: inset 0 0 42px rgba(72, 32, 26, .12);
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.trip-page .photo-empty::before { content: ''; position: absolute; inset: 14px; border: 1px dashed rgba(72, 32, 26, .28); }
+.trip-page .photo-empty span { font-size: 14px; color: var(--brown); opacity: .78; padding: 30px; text-align: center; }
+.trip-page .photo figcaption {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 0;
+  height: 17.2%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 18px/1.2 var(--body);
+  padding: 0 6px;
+  text-align: center;
+  z-index: 3;
+}
+.trip-page .hero-photo { position: relative; left: auto; top: auto; width: 94%; height: auto; clip-path: none; overflow: visible; transform: rotate(3deg); }
+.trip-page .hero-photo::before { left: 56%; width: 30%; transform: rotate(6deg) scaleX(-1); }
+.trip-page .hand-note { font: 15px/1.6 var(--note); color: var(--cream); position: absolute; right: 2%; bottom: -68px; transform: rotate(-5deg); text-align: right; letter-spacing: .08em; z-index: 3; }
+.trip-page .brand-motif { display: block; background: currentColor; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center; position: absolute; pointer-events: none; }
+.trip-page .brand-motif.motif-river { -webkit-mask-image: url('/assets/brand/river.svg'); mask-image: url('/assets/brand/river.svg'); width: 142px; height: 100px; color: var(--highlight); top: -45px; right: -16px; transform: rotate(15deg); }
+
+/* Torn paper Hero ticket with side punch notches */
+.trip-page .trip-ticket-wrap { filter: drop-shadow(0 6px 14px rgba(14, 24, 14, .28)); }
+.trip-page .trip-ticket {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  background: transparent;
+  color: var(--ink);
+  padding: 29px 32px;
+  gap: 0;
+  position: relative;
+  isolation: isolate;
+}
+.trip-page .trip-ticket-surface {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask:
+    radial-gradient(circle at 0 50%, transparent 9.5px, #000 10px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 9.5px, #000 10px) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle at 0 50%, transparent 9.5px, #000 10px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 9.5px, #000 10px) right / 51% 100% no-repeat;
+}
+.trip-page .trip-ticket-paper {
+  position: absolute;
+  inset: 0;
+  background: var(--cream) url('/assets/brand/paper.webp') center / 420px;
+  background-blend-mode: multiply;
+  -webkit-mask: url('/assets/edges/ticket-paper.svg') center / 100% 100% no-repeat;
+  mask: url('/assets/edges/ticket-paper.svg') center / 100% 100% no-repeat;
+}
+.trip-page .trip-ticket > div { padding: 3px 25px; }
+.trip-page .trip-ticket > div + div { border-left: 1px dashed var(--ochre); }
+.trip-page .trip-ticket dt { font-size: 14px; color: var(--brown); margin-bottom: 9px; }
+.trip-page .trip-ticket dd { font-size: 16px; line-height: 1.55; }
+.trip-page .pending-inline { border-bottom: 1px dashed var(--wine); padding-bottom: 4px; }
+
+/* Sticky section nav */
+.trip-page .section-nav { position: sticky; top: 0; z-index: 10; background: var(--cream) url('/assets/brand/paper.webp') center / 450px; background-blend-mode: multiply; border-bottom: 1px solid #a9914e66; box-shadow: 0 3px 5px #231c1708; }
+.trip-page .section-nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 26px; overflow-x: auto; }
+.trip-page .section-nav a { flex-shrink: 0; display: block; text-decoration: none; padding: 20px 0; font-size: 16px; }
+.trip-page .section-nav a:hover { text-decoration: underline; }
+
+/* Proposal */
+.trip-page .proposal { padding: 86px 0 88px; }
+.trip-page .proposal::before { display: none; }
+.trip-page .proposal-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 8%; }
+.trip-page .proposal-copy h2 { max-width: 570px; margin-bottom: 30px; }
+.trip-page .proposal-copy p:not(.eyebrow, .signature) { font-size: 20px; line-height: 1.6; }
+.trip-page .signature { font: 47px/1.2 var(--display); color: var(--theme); margin-top: 22px; transform: rotate(-5deg); display: inline-block; }
+.trip-page .story-collage { position: relative; min-height: 590px; align-self: center; }
+.trip-page .story-photo { position: absolute; left: 0; top: 24px; width: 70%; aspect-ratio: 320 / 390; transform: rotate(-5deg); z-index: 1; }
+.trip-page .story-photo::after { background-image: url('/assets/brand/polaroid-frame-1.png'); }
+.trip-page .story-photo .photo-surface { top: 2.3%; bottom: 14.5%; }
+.trip-page .story-photo figcaption { justify-content: flex-start; padding-left: 8px; max-width: 56%; height: 16.4%; text-align: left; }
+.trip-page .detail-photo { position: absolute; width: 58%; right: -2%; bottom: 16px; aspect-ratio: 320 / 390; transform: rotate(6deg); z-index: 2; }
+.trip-page .detail-photo::after { background-image: url('/assets/brand/polaroid-frame-2.png'); }
+.trip-page .detail-photo::before { transform: rotate(-4deg) scaleX(-1); left: 28%; }
+.trip-page .detail-photo .photo-surface { top: 2.3%; bottom: 14.5%; }
+.trip-page .detail-photo figcaption { height: 16.4%; }
+.trip-page .brand-motif.motif-connection { -webkit-mask-image: url('/assets/brand/connection.svg'); mask-image: url('/assets/brand/connection.svg'); width: 125px; height: 125px; right: -15px; top: 15px; color: var(--olive); transform: rotate(12deg); }
+.trip-page .experience-list { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 65px; padding-top: 35px; border-top: 1px solid var(--ochre); }
+.trip-page .experience-list article { padding: 0 32px; }
+.trip-page .experience-list article:first-child { padding-left: 0; }
+.trip-page .experience-list article:last-child { padding-right: 0; }
+.trip-page .experience-list article + article { border-left: 1px solid var(--ochre); }
+.trip-page .experience-list h3 { margin-bottom: 15px; color: var(--theme); }
+.trip-page .experience-list p { font-size: 18px; }
+
+/* Itinerary */
+.trip-page .itinerary { --surface: var(--ochre); padding: 76px 0 85px; }
+.trip-page .itinerary-layout { display: grid; grid-template-columns: .75fr 1.45fr; gap: 9%; align-items: start; }
+.trip-page .itinerary-heading { position: sticky; top: 100px; }
+.trip-page .itinerary-heading h2 { margin-bottom: 28px; }
+.trip-page .itinerary-heading p:not(.eyebrow) { font-size: 16px; }
+.trip-page .text-button { background: none; border: 0; padding: 13px 0; margin-top: 20px; border-bottom: 1px solid currentColor; cursor: pointer; font-size: 16px; text-align: left; }
+.trip-page .text-button:hover { border-bottom-width: 2px; }
+.trip-page .brand-motif.motif-fingerprint { -webkit-mask-image: url('/assets/brand/fingerprint.svg'); mask-image: url('/assets/brand/fingerprint.svg'); width: 75px; height: 100px; color: var(--brown); position: relative; margin-top: 45px; transform: rotate(-10deg); opacity: .75; }
+.trip-page .day { border-bottom: 1px solid var(--brown); }
+.trip-page .day:first-of-type { border-top: 1px solid var(--brown); }
+.trip-page .day summary, .trip-page .question summary { display: flex; justify-content: space-between; align-items: center; gap: 20px; list-style: none; cursor: pointer; }
+.trip-page summary::-webkit-details-marker { display: none; }
+.trip-page .day summary { padding: 24px 4px; }
+.trip-page .day-label { display: block; font: 14px/1.5 var(--note); margin-bottom: 9px; letter-spacing: .025em; }
+.trip-page .day-title { font: 35px/1.2 var(--display); letter-spacing: -.02em; }
+.trip-page .plus { width: 20px; height: 20px; flex: 0 0 20px; position: relative; }
+.trip-page .plus::before, .trip-page .plus::after { content: ''; position: absolute; width: 17px; height: 1px; left: 1px; top: 10px; background: currentColor; }
+.trip-page .plus::after { transform: rotate(90deg); }
+.trip-page details[open] > summary .plus::after { display: none; }
+.trip-page .day-body { padding: 0 4px 30px; font-size: 20px; }
+.trip-page .day-body > p { line-height: 1.6; }
+.trip-page .day-services {
+  margin-top: 24px;
+  padding: 24px 26px;
+  background: #f0e5cfbf url('/assets/brand/paper.webp') center / 360px;
+  background-blend-mode: multiply;
+  -webkit-mask:
+    url('/assets/edges/sheet-left.svg') left / 10px 100% no-repeat,
+    linear-gradient(#000, #000) center / calc(100% - 18px) 100% no-repeat,
+    url('/assets/edges/sheet-right.svg') right / 10px 100% no-repeat;
+  mask:
+    url('/assets/edges/sheet-left.svg') left / 10px 100% no-repeat,
+    linear-gradient(#000, #000) center / calc(100% - 18px) 100% no-repeat,
+    url('/assets/edges/sheet-right.svg') right / 10px 100% no-repeat;
+  clip-path: polygon(0 1.8%, 8% .2%, 18% 1.6%, 29% 0, 41% 1.5%, 54% .2%, 67% 1.7%, 81% .1%, 92% 1.5%, 100% .4%, 100% 98.4%, 90% 100%, 77% 98.5%, 63% 99.8%, 48% 98.4%, 33% 100%, 19% 98.6%, 7% 99.8%, 0 98.5%);
+  box-shadow: 0 4px 10px rgba(35, 28, 23, .1);
+}
+.trip-page .day-services > div + div { margin-top: 16px; }
+.trip-page .day-services dt { font-size: 14px; padding-bottom: 5px; text-decoration: underline; }
+.trip-page .day-services dd { font-size: 16px; line-height: 1.75; }
+.trip-page .small-note, .trip-page .itinerary-note { font-size: 16px; line-height: 1.75; margin-top: 24px; }
+.trip-page .pending { border: 1px dashed currentColor; padding: 16px 18px; margin-top: 22px; color: var(--brown); }
+.trip-page .pending > span { display: inline-block; border-bottom: 1px solid currentColor; font-size: 12px; margin-bottom: 8px; letter-spacing: .05em; }
+.trip-page .pending p { font-size: 16px; line-height: 1.7; margin: 0; }
+.trip-page .itinerary-days > .pending { margin: 0 0 30px; }
+
+/* Map */
+.trip-page .map-section { --surface: var(--blue); padding: 75px 0 80px; }
+.trip-page .map-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 7%; align-items: center; }
+.trip-page .map-copy > p:not(.eyebrow) { font-size: 18px; margin-top: 23px; }
+.trip-page .map-places { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+.trip-page .place-button { padding: 10px 13px; min-height: 44px; font-size: 14px; line-height: 1.5; border: 1px solid var(--petrol); background: transparent; cursor: pointer; text-align: left; }
+.trip-page .place-button[aria-pressed="true"] { background: var(--petrol); color: var(--cream); }
+.trip-page .place-button:hover { text-decoration: underline; }
+.trip-page .map-collage { position: relative; transform: rotate(-1.2deg); filter: drop-shadow(0 8px 16px rgba(14, 42, 52, .24)); }
+.trip-page .map-tape { left: 36px; top: -11px; transform: rotate(-8deg); }
+.trip-page .map-paper {
+  --sheet-bg: #efe3cc;
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  padding: 18px 18px 14px;
+  -webkit-mask:
+    url('/assets/edges/sheet-left.svg') left / 12px 100% no-repeat,
+    linear-gradient(#000, #000) center / calc(100% - 20px) 100% no-repeat,
+    url('/assets/edges/sheet-right.svg') right / 12px 100% no-repeat;
+  mask:
+    url('/assets/edges/sheet-left.svg') left / 12px 100% no-repeat,
+    linear-gradient(#000, #000) center / calc(100% - 20px) 100% no-repeat,
+    url('/assets/edges/sheet-right.svg') right / 12px 100% no-repeat;
+}
+.trip-page .map-paper iframe { width: 100%; height: 360px; border: 0; display: block; background: var(--cream); }
+.trip-page .map-caption { padding: 17px 12px 7px; font-size: 14px; line-height: 1.7; }
+.trip-page .map-caption a { display: inline-block; padding: 9px 0 3px; }
+
+/* Gallery */
+.trip-page .gallery { padding: 72px 0 85px; }
+.trip-page .gallery blockquote { max-width: 850px; margin: 0 auto 48px; text-align: center; color: var(--theme); font: 39px/1.25 var(--display); }
+.trip-page .gallery cite { display: block; margin-top: 18px; font: 18px/1.5 var(--body); font-style: normal; }
+.trip-page .gallery-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding: 12px 0; }
+.trip-page .gallery-photos .photo:nth-child(1) { transform: rotate(-3deg); }
+.trip-page .gallery-photos .photo:nth-child(2) { transform: rotate(2deg); }
+.trip-page .gallery-photos .photo:nth-child(2)::before { transform: rotate(5deg) scaleX(-1); left: 34%; }
+.trip-page .gallery-photos .photo:nth-child(3) { transform: rotate(-2deg); }
+.trip-page .gallery-photos .photo figcaption { font-size: 16px; }
+
+/* Services: non-stretching 4-sided torn paper sheets (fixes tall Amazonas list!) */
+.trip-page .services { --surface: var(--theme); color: var(--cream); padding: 70px 0 80px; }
+.trip-page .services > .wrap > h2 { margin-bottom: 46px; }
+.trip-page .services-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start; }
+.trip-page .service-sheet-wrap { position: relative; filter: drop-shadow(0 8px 16px rgba(10, 18, 10, .26)); }
+.trip-page .service-sheet-wrap:first-child { transform: rotate(-.7deg); }
+.trip-page .service-sheet-wrap:last-child { transform: rotate(.9deg); }
+.trip-page .tape-included { left: 38px; top: -10px; transform: rotate(-7deg); }
+.trip-page .tape-excluded { right: 38px; top: -10px; transform: rotate(6deg) scaleX(-1); }
+.trip-page .service-sheet {
+  --sheet-bg: var(--cream);
+  color: var(--ink);
+  padding: 42px 42px 44px;
+  position: relative;
+  isolation: isolate;
+  -webkit-mask:
+    url('/assets/edges/sheet-left.svg') left / 12px 100% no-repeat,
+    linear-gradient(#000, #000) center / calc(100% - 20px) 100% no-repeat,
+    url('/assets/edges/sheet-right.svg') right / 12px 100% no-repeat;
+  mask:
+    url('/assets/edges/sheet-left.svg') left / 12px 100% no-repeat,
+    linear-gradient(#000, #000) center / calc(100% - 20px) 100% no-repeat,
+    url('/assets/edges/sheet-right.svg') right / 12px 100% no-repeat;
+}
+.trip-page .service-sheet.excluded { --sheet-bg: var(--gold); }
+.trip-page .service-sheet h3 { font-size: 40px; margin-bottom: 25px; }
+.trip-page .service-sheet ul { padding-left: 20px; margin: 0; font-size: 18px; line-height: 1.8; }
+.trip-page .service-sheet li { padding-left: 6px; }
+.trip-page .service-sheet li + li { margin-top: 18px; }
+.trip-page .service-sheet .pending:first-of-type { margin-top: 0; }
+.trip-page .practical-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 45px; }
+.trip-page .practical-grid article { padding-top: 25px; border-top: 1px solid #ebe5d577; }
+.trip-page .practical-grid h3 { font-size: 30px; margin-bottom: 17px; }
+.trip-page .practical-grid p { font-size: 16px; line-height: 1.8; }
+.trip-page .practical-grid .pending { color: var(--cream); }
+
+/* Price: torn mustard magazine note + vintage tape */
+.trip-page .price-section { padding: 75px 0 90px; }
+.trip-page .price-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 11%; align-items: center; }
+.trip-page .price-layout h2 { margin-bottom: 28px; }
+.trip-page .price-layout > div > p:not(.eyebrow) { font-size: 16px; }
+.trip-page .price-collage { position: relative; transform: rotate(1.3deg); filter: drop-shadow(0 6px 14px rgba(35, 28, 23, .18)); }
+.trip-page .tape-price { left: calc(50% - 59px); top: -11px; transform: rotate(-4deg); }
+.trip-page .price-paper {
+  --sheet-bg: var(--gold);
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  padding: 40px 42px 42px;
+  -webkit-mask:
+    url('/assets/edges/sheet-left.svg') left / 12px 100% no-repeat,
+    linear-gradient(#000, #000) center / calc(100% - 20px) 100% no-repeat,
+    url('/assets/edges/sheet-right.svg') right / 12px 100% no-repeat;
+  mask:
+    url('/assets/edges/sheet-left.svg') left / 12px 100% no-repeat,
+    linear-gradient(#000, #000) center / calc(100% - 20px) 100% no-repeat,
+    url('/assets/edges/sheet-right.svg') right / 12px 100% no-repeat;
+}
+.trip-page .price-paper .eyebrow { margin-bottom: 17px; }
+.trip-page .price-paper .price-value { font: 46px/1.1 var(--display); margin: 0 0 16px; }
+.trip-page .price-paper .pending { margin: 24px 0; }
+.trip-page .price-paper .button { background: var(--theme) url('/assets/brand/paper.webp') center / 300px; background-blend-mode: multiply; color: var(--cream); width: 100%; }
+
+/* FAQ */
+.trip-page .faq-section { --surface: var(--cream); padding: 30px 0 90px; }
+.trip-page .faq-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 8%; align-items: start; }
+.trip-page .faq-layout h2 { font-size: clamp(38px, 4vw, 55px); margin-bottom: 25px; }
+.trip-page .faq-layout > div:first-child > p:not(.eyebrow) { font-size: 18px; }
+.trip-page .trip-text-link { display: inline-block; font-size: 16px; margin-top: 19px; padding-block: 9px; }
+.trip-page .question { border-bottom: 1px solid var(--ochre); }
+.trip-page .question:first-child { border-top: 1px solid var(--ochre); }
+.trip-page .question summary { font: 25px/1.3 var(--display); padding: 23px 0; }
+.trip-page .question[open] summary { color: var(--theme); }
+.trip-page .answer { padding: 0 25px 26px 0; font-size: 18px; line-height: 1.8; }
+.trip-page .answer .pending { margin-top: 16px; }
+.trip-page .answer-sources { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; font-size: 12px; }
+.trip-page .answer-sources a { width: fit-content; }
+
+/* Contact & Footer */
+.trip-page .contact-section { height: auto; --surface: var(--petrol); background: var(--surface); color: var(--cream); padding: 60px 0; }
+.trip-page .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center; padding-right: 70px; }
+.trip-page .contact-layout h2 { font-size: clamp(38px, 4.4vw, 60px); }
+.trip-page .contact-layout > div + div { border-left: 1px solid #ebe5d577; padding-left: 45px; }
+.trip-page .contact-layout p:not(.eyebrow) { font-size: 18px; }
+.trip-page .contact-layout .button { margin-top: 25px; }
+.trip-page .contact-section .email-link { display: block; font-size: 12px; margin-top: 20px; overflow-wrap: anywhere; }
+.trip-page .brand-motif.motif-birds { -webkit-mask-image: url('/assets/brand/birds.svg'); mask-image: url('/assets/brand/birds.svg'); width: 75px; height: 130px; right: -15px; top: 40px; color: var(--blue); }
+
+.trip-page .site-footer { height: auto; min-height: 0; background: var(--petrol); color: var(--cream); padding: 0 0 25px; font-family: var(--mono); }
+.trip-page .site-footer:before { display: none; }
+.trip-page .site-footer .wrap { border-top: 1px solid #ebe5d566; padding-top: 20px; display: flex; justify-content: space-between; gap: 20px; align-items: center; font-size: 14px; }
+.trip-page .site-footer .footer-brand { position: static; left: auto; top: auto; display: inline-flex; align-items: center; gap: 10px; color: var(--cream); text-decoration: none; }
+.trip-page .site-footer .footer-isotipo { position: relative; display: block; width: 28px; height: 28px; }
+.trip-page .site-footer .footer-wordmark { position: relative; display: block; width: 100px; height: 30px; }
+.trip-page .footer-meta { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.trip-page .footer-meta a { text-decoration: none; padding-block: 6px; }
+.trip-page .footer-meta a:hover { text-decoration: underline; }
+
+/* Dialogs keep mono body readability */
+.trip-page .editorial-dialog { font: 16px/1.4 var(--mono); background: var(--cream); color: var(--ink); }
+.trip-page .editorial-dialog h2 { font-family: var(--display); font-size: 42px; line-height: 1.1; }
+.trip-page .editorial-dialog h3 { font-family: var(--display); font-size: 28px; line-height: 1.2; }
+
+@media (min-width: 1600px) {
+  .trip-page .hero-grid { padding-top: 40px; }
+}
+@media (max-width: 1100px) {
+  .trip-page .wrap { width: calc(100% - 72px); }
+  .trip-page .brand { left: 36px; width: 195px; }
+  .trip-page .site-header nav { right: 36px; width: 480px; }
+  .trip-page .hero-grid { gap: 5%; }
+  .trip-page .hero-copy h1 { font-size: 90px; }
+  .trip-page .hero-subtitle { font-size: 26px; }
+  .trip-page .hero-intro { font-size: 19px; }
+  .trip-page .hero-collage { min-height: 385px; }
+  .trip-page .trip-ticket { padding-inline: 18px; }
+  .trip-page .trip-ticket > div { padding-inline: 18px; }
+  .trip-page .trip-ticket dd { font-size: 16px; }
+  .trip-page .proposal-grid { gap: 6%; }
+  .trip-page .story-collage { min-height: 520px; }
+  .trip-page .detail-photo { bottom: 45px; }
+  .trip-page .itinerary-layout { grid-template-columns: .75fr 1.25fr; gap: 7%; }
+  .trip-page .day-title { font-size: 31px; }
+  .trip-page .map-layout { gap: 5%; }
+  .trip-page .map-paper iframe { height: 350px; }
+  .trip-page .service-sheet { padding: 36px 32px 38px; }
+  .trip-page .price-layout { gap: 7%; }
+  .trip-page .price-paper { padding: 34px 32px 36px; }
+  .trip-page .contact-layout { padding-right: 35px; }
+  .trip-page .contact-layout > div + div { padding-left: 30px; }
+}
+@media (max-width: 760px) {
+  html:has(.trip-page) { scroll-padding-top: 75px; }
+  .trip-page { font-size: 16px; }
+  .trip-page .wrap { width: calc(100% - 40px); }
+  .trip-page main h2 { font-size: 44px; }
+  .trip-page main .eyebrow { font-size: 14px; }
+  .trip-page .site-header { height: 94px; }
+  .trip-page .brand { left: 20px; top: 9px; width: 166px; }
+  .trip-page .brand img { height: 51px; }
+  .trip-page .brand span { font-size: 12px; }
+  .trip-page .menu-toggle { display: flex; position: absolute; right: 20px; top: 24px; align-items: center; gap: 12px; padding: 10px 0; border: 0; background: none; font-size: 14px; min-height: 44px; }
+  .trip-page .menu-lines { width: 24px; height: 13px; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; }
+  .trip-page .site-header nav { display: none; position: absolute; left: 0; right: 0; top: 84px; width: 100%; padding: 24px 20px; background: var(--cream); z-index: 40; box-shadow: 0 7px 9px #231c1715; }
+  .trip-page .site-header nav.is-open { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .trip-page .site-header nav a { font-size: 16px; padding: 7px; border-bottom: 0; }
+  .trip-page .site-header nav:after { display: none; }
+
+  .trip-page .hero { padding: 18px 0 56px; }
+  .trip-page .hero::before, .trip-page .section-paper::before { top: -11px; height: 14px; }
+  .trip-page .hero-bottom-tear { height: 14px; }
+  .trip-page .back-link { font-size: 12px; min-height: 40px; }
+  .trip-page .hero-grid { grid-template-columns: 1fr; gap: 40px; padding: 22px 0 55px; }
+  .trip-page .hero-copy h1 { font-size: clamp(72px, 16.5vw, 110px); }
+  .trip-page .hero-copy h1 > span { font-size: .58em; }
+  .trip-page .hero-subtitle { max-width: 450px; font-size: 28px; }
+  .trip-page .hero-intro { font-size: 19px; max-width: 100%; }
+  .trip-page .hero .button { margin-top: 25px; }
+  .trip-page .hero-collage { min-height: 0; margin: 5px 15px 46px; padding-top: 15px; }
+  .trip-page .hero-photo { width: 100%; }
+  .trip-page .brand-motif.motif-river { width: 95px; height: 60px; top: -30px; right: -8px; }
+  .trip-page .hand-note { bottom: -60px; right: 2px; font-size: 15px; }
+  .trip-page .trip-ticket { grid-template-columns: 1fr 1fr; padding: 18px 22px; }
+  .trip-page .trip-ticket > div { padding: 17px 12px; }
+  .trip-page .trip-ticket > div:nth-child(3) { border-left: 0; }
+  .trip-page .trip-ticket > div:nth-child(n+3) { border-top: 1px dashed var(--ochre); }
+  .trip-page .trip-ticket dt { font-size: 12px; margin-bottom: 7px; }
+  .trip-page .trip-ticket dd { font-size: 16px; }
+  .trip-page .section-nav .wrap { width: calc(100% - 40px); gap: 25px; justify-content: flex-start; }
+  .trip-page .section-nav a { font-size: 14px; padding-block: 19px; }
+  .trip-page .proposal { padding: 50px 0 60px; }
+  .trip-page .proposal-grid { grid-template-columns: 1fr; gap: 35px; }
+  .trip-page .proposal-copy h2 { font-size: 44px; }
+  .trip-page .proposal-copy p:not(.eyebrow, .signature) { font-size: 19px; }
+  .trip-page .story-collage { min-height: 440px; margin-inline: 10px; }
+  .trip-page .story-photo { width: 68%; top: 10px; }
+  .trip-page .detail-photo { width: 58%; right: 0; bottom: 16px; }
+  .trip-page .photo::before { height: 20px; top: -9px; }
+  .trip-page .photo figcaption { font-size: 15px; }
+  .trip-page .brand-motif.motif-connection { width: 95px; height: 95px; }
+  .trip-page .experience-list { grid-template-columns: 1fr; margin-top: 25px; padding-top: 10px; }
+  .trip-page .experience-list article, .trip-page .experience-list article:first-child, .trip-page .experience-list article:last-child { padding: 23px 0; }
+  .trip-page .experience-list article + article { border-left: 0; border-top: 1px solid var(--ochre); }
+  .trip-page .experience-list p { font-size: 18px; }
+  .trip-page .itinerary { padding: 50px 0 60px; }
+  .trip-page .itinerary-layout { grid-template-columns: 1fr; gap: 32px; }
+  .trip-page .itinerary-heading { position: relative; top: auto; }
+  .trip-page .itinerary-heading h2 br { display: none; }
+  .trip-page .itinerary-heading h2 { max-width: 280px; }
+  .trip-page .brand-motif.motif-fingerprint { position: absolute; right: 6px; top: 0; width: 50px; height: 70px; margin: 0; }
+  .trip-page .itinerary-heading p:not(.eyebrow) { font-size: 18px; }
+  .trip-page .text-button { margin-top: 10px; }
+  .trip-page .day summary { padding: 22px 0; }
+  .trip-page .day-title { font-size: 30px; }
+  .trip-page .day-label { font-size: 12px; }
+  .trip-page .day-body { font-size: 19px; padding-inline: 0; }
+  .trip-page .day-services { padding: 18px; }
+  .trip-page .map-section { padding: 50px 0 60px; }
+  .trip-page .map-layout { grid-template-columns: 1fr; gap: 30px; }
+  .trip-page .map-copy h2 br { display: none; }
+  .trip-page .map-collage { transform: rotate(-.6deg); }
+  .trip-page .map-paper { padding: 14px 14px 12px; }
+  .trip-page .map-paper iframe { height: 320px; }
+  .trip-page .map-places { gap: 8px; }
+  .trip-page .place-button { font-size: 14px; }
+  .trip-page .gallery { padding: 50px 0 65px; }
+  .trip-page .gallery blockquote { font-size: 31px; margin-bottom: 35px; }
+  .trip-page .gallery-photos { grid-template-columns: 1fr; gap: 37px; padding-inline: 12px; }
+  .trip-page .gallery-photos .photo:nth-child(n) { max-width: 420px; width: 100%; margin-inline: auto; }
+  .trip-page .services { padding: 50px 0 60px; }
+  .trip-page .services > .wrap > h2 { margin-bottom: 30px; }
+  .trip-page .services-grid { grid-template-columns: 1fr; gap: 32px; }
+  .trip-page .service-sheet-wrap:first-child, .trip-page .service-sheet-wrap:last-child { transform: none; }
+  .trip-page .sheet-tape { width: 92px; height: 21px; }
+  .trip-page .service-sheet { padding: 34px 26px 38px; }
+  .trip-page .service-sheet h3 { font-size: 35px; }
+  .trip-page .service-sheet ul { font-size: 18px; }
+  .trip-page .practical-grid { grid-template-columns: 1fr; gap: 25px; margin-top: 35px; }
+  .trip-page .practical-grid p { font-size: 18px; }
+  .trip-page .price-section { padding: 50px 0 65px; }
+  .trip-page .price-layout { grid-template-columns: 1fr; gap: 30px; }
+  .trip-page .price-collage { transform: rotate(.8deg); }
+  .trip-page .price-paper { padding: 34px 26px 36px; }
+  .trip-page .price-paper .price-value { font-size: 40px; }
+  .trip-page .faq-section { padding: 25px 0 65px; }
+  .trip-page .faq-layout { grid-template-columns: 1fr; gap: 32px; }
+  .trip-page .faq-layout h2 { font-size: 43px; }
+  .trip-page .question summary { font-size: 25px; }
+  .trip-page .answer { padding-right: 5px; font-size: 18px; }
+  .trip-page .contact-section { padding: 46px 0; }
+  .trip-page .contact-layout { grid-template-columns: 1fr; gap: 28px; padding-right: 0; }
+  .trip-page .contact-layout h2 { max-width: 90%; font-size: 44px; }
+  .trip-page .contact-layout > div + div { border-left: 0; border-top: 1px solid #ebe5d577; padding: 26px 30px 0 0; }
+  .trip-page .brand-motif.motif-birds { width: 48px; height: 85px; right: -5px; top: auto; bottom: 25px; }
+  .trip-page .site-footer .wrap { flex-wrap: wrap; justify-content: flex-start; gap: 14px 20px; font-size: 12px; }
+  .trip-page .site-footer .footer-isotipo { width: 22px; height: 22px; }
+  .trip-page .site-footer .footer-wordmark { width: 84px; height: 25px; }
+  .trip-page .footer-meta { gap: 12px; }
+}
+@media (max-width: 380px) {
+  .trip-page .wrap { width: calc(100% - 32px); }
+  .trip-page .hero-copy h1 { font-size: 68px; }
+  .trip-page .story-collage { min-height: 390px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trip-page * { scroll-behavior: auto !important; transition: none !important; }
+}
+@media print {
+  .trip-page .section-nav, .trip-page main .button, .trip-page .site-header nav, .trip-page .menu-toggle, .trip-page .text-button, .trip-page .skip-link, .trip-page .map-section, .trip-page .photo-empty, .trip-page .sheet-tape { display: none; }
+  .trip-page .section-paper, .trip-page .site-header, .trip-page .site-footer, .trip-page .trip-ticket, .trip-page .price-paper { background: var(--cream); color: var(--ink); }
+  .trip-page .section-paper::before, .trip-page .section-paper::after, .trip-page .hero-bottom-tear { display: none; }
+  .trip-page .wrap { width: 95%; }
+  .trip-page .hero, .trip-page .proposal, .trip-page .itinerary, .trip-page .services, .trip-page .price-section, .trip-page .faq-section { padding-block: 25px; }
+  .trip-page .itinerary-heading { position: static; }
+  .trip-page .day-body, .trip-page .answer { display: block; }
+}

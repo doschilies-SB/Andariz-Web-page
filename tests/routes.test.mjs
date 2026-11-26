@@ -3,11 +3,17 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import { publicFile } from '../scripts/serve.mjs';
 
-test('La ruta raíz y /viajes-en-grupo resuelven sus HTML correspondientes', () => {
+test('La ruta raíz, /viajes-en-grupo y los detalles de viaje resuelven sus HTML correspondientes', () => {
   assert.equal(path.basename(publicFile('/')), 'index.html');
   assert.equal(path.basename(publicFile('/viajes-en-grupo')), 'viajes-en-grupo.html');
   assert.equal(path.basename(publicFile('/viajes-en-grupo/')), 'viajes-en-grupo.html');
   assert.equal(path.basename(publicFile('/viajes-en-grupo.html')), 'viajes-en-grupo.html');
+  assert.equal(path.basename(publicFile('/egipto-en-grupo')), 'egipto-en-grupo.html');
+  assert.equal(path.basename(publicFile('/egipto-en-grupo/')), 'egipto-en-grupo.html');
+  assert.equal(path.basename(publicFile('/egipto-en-grupo.html')), 'egipto-en-grupo.html');
+  assert.equal(path.basename(publicFile('/amazonas-en-grupo')), 'amazonas-en-grupo.html');
+  assert.equal(path.basename(publicFile('/amazonas-en-grupo/')), 'amazonas-en-grupo.html');
+  assert.equal(path.basename(publicFile('/amazonas-en-grupo.html')), 'amazonas-en-grupo.html');
 });
 
 test('Las rutas inexistentes o fuera del sitio devuelven null', () => {

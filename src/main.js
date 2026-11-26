@@ -9,22 +9,30 @@ const interestSelect = document.querySelector('#travel-interest');
 let returnFocus = null;
 
 document.querySelectorAll('[data-visual-slot]').forEach((slot) => {
-  const source = visualAssets[slot.dataset.visualSlot];
-  if (!source) return;
-  const img = document.createElement('img');
+  const key = slot.dataset.visualSlot;
+  const source = visualAssets[key];
+  const existing = slot.querySelector('.asset-original');
+  if (!source) {
+    existing?.remove();
+    slot.classList.remove('has-original');
+    return;
+  }
+  const img = existing || document.createElement('img');
   img.className = 'asset-original';
   img.alt = '';
   img.decoding = 'async';
-  img.style.objectPosition = visualFocalPoints[slot.dataset.visualSlot] || '50% 50%';
+  img.style.objectPosition = visualFocalPoints[key] || '50% 50%';
   img.setAttribute('aria-hidden', 'true');
-  if (slot.dataset.visualSlot !== 'hero') img.loading = 'lazy';
+  if (key !== 'hero' && !existing) img.loading = 'lazy';
   img.addEventListener('load', () => slot.classList.add('has-original'));
   img.addEventListener('error', () => {
     img.remove();
-    console.warn(`Andariz: no se pudo cargar la fotografía de ${slot.dataset.visualSlot}; se conserva la referencia.`);
+    slot.classList.remove('has-original');
+    console.warn(`Andariz: no se pudo cargar la fotografía de ${key}; se conserva la referencia.`);
   });
-  img.src = source;
-  slot.prepend(img);
+  if (img.getAttribute('src') !== source) img.src = source;
+  if (!existing) slot.prepend(img);
+  if (img.complete && img.naturalWidth > 0) slot.classList.add('has-original');
 });
 
 function closeMenu() {

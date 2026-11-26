@@ -1,6 +1,9 @@
-import { cp, mkdir, rm } from 'node:fs/promises';
+import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { trips } from '../src/trips.mjs';
+import { renderTrip } from '../src/trip-template.mjs';
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'dist');
 await rm(output, { recursive: true, force: true });
@@ -9,7 +12,10 @@ for (const file of ['index.html', 'viajes-en-grupo.html', 'assets', '404.html', 
   await cp(path.join(root, file), path.join(output, file), { recursive: true });
 }
 await mkdir(path.join(output, 'src'), { recursive: true });
-for (const file of ['styles.css', 'group-travel.css', 'main.js', 'group-travel.js', 'config.js']) {
+for (const file of ['styles.css', 'group-travel.css', 'trip-detail.css', 'main.js', 'group-travel.js', 'trip-detail.js', 'config.js']) {
   await cp(path.join(root, 'src', file), path.join(output, 'src', file));
 }
-console.log('Home generada en dist/. Sin dependencias de producción.');
+for (const trip of trips) {
+  await writeFile(path.join(output, `${trip.slug}.html`), renderTrip(trip));
+}
+console.log(`Sitio generado en dist/ (home, viajes-en-grupo y ${trips.length} viajes). Sin dependencias de producción.`);

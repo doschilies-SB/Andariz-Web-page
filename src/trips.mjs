@@ -1,0 +1,260 @@
+import { siteConfig } from './config.js';
+
+// Contenido específico de cada viaje. null conserva un espacio visible por completar.
+// Fotografías: agregar un archivo en assets/photos/ y su ruta absoluta desde la raíz en photos (ej. '/assets/photos/egipto-portada.webp').
+// Las fechas, servicios y condiciones se basan en los documentos provistos por Emi.
+export const contact = Object.freeze({
+  whatsapp: siteConfig.whatsapp,
+  email: siteConfig.email,
+});
+
+export const trips = [
+  {
+    id: 'egipto',
+    slug: 'egipto-en-grupo',
+    name: 'Egipto',
+    country: 'Egipto',
+    subtitle: 'Un viaje que tenía ganas de compartir con vos.',
+    intro: 'Pirámides, templos, días de Nilo y un cierre en el Mar Rojo. Te invito a descubrir un país que me dejó fascinada.',
+    note: 'Me dejé tiempo\npara la sorpresa.',
+    facts: [
+      ['Salida', null],
+      ['Duración', null],
+      ['El grupo', 'Grupo chico'],
+      ['Te acompaña', 'Emi'],
+    ],
+    proposalTitle: 'Yo volví con ganas de compartirlo.',
+    proposal: [
+      'Egipto es un destinazo. De esos que muchos soñamos conocer alguna vez y que, cuando finalmente los tenemos adelante, nos cuesta creer que estamos ahí. Fui con las expectativas altas y aun así me sorprendió.',
+      'Además de las pirámides y los templos, hay todo un país por descubrir. Sabores nuevos, otras costumbres y una vida cotidiana a la que también quiero que nos acerquemos, con buenos guías locales y tiempo para preguntar.',
+      'Pensé este recorrido para un grupo chiquito, al que voy a acompañar personalmente durante todo el camino. Vamos a navegar por el Nilo, pasar una noche en Abu Simbel y cerrar con unos días de playa y snorkel en el Mar Rojo. ¡Un planazo!',
+    ],
+    quote: 'Quiero que conozcamos el Egipto de los faraones, pero también el Egipto de hoy.',
+    experiences: [
+      ['Historia que sorprende', 'Acercarnos a las pirámides y los templos con guías que nos ayuden a entender lo que estamos mirando.'],
+      ['Tiempo para estar', 'Navegar por el Nilo y pasar una noche en Abu Simbel para vivir esa parte del viaje con más calma.'],
+      ['Un cierre junto al mar', 'Descansar, disfrutar de la playa y descubrir con snorkel lo que hay debajo del agua.'],
+    ],
+    photos: {
+      hero: { src: null, alt: 'Egipto', caption: 'Tu foto de Egipto' },
+      story: { src: null, alt: 'Emi recorriendo Egipto', caption: 'Emi en Egipto' },
+      detail: { src: null, alt: 'Un detalle del viaje por Egipto', caption: 'Una historia del camino' },
+      gallery1: { src: null, alt: 'Navegación por el Nilo', caption: 'Días de Nilo' },
+      gallery2: { src: null, alt: 'Abu Simbel', caption: 'Abu Simbel, con tiempo' },
+      gallery3: { src: null, alt: 'Mar Rojo', caption: 'Un cierre en el Mar Rojo' },
+    },
+    itineraryIntro: 'El itinerario día por día está por completar. Estas son las experiencias previstas en la propuesta de Emi.',
+    itineraryPending: 'Completar fechas, duración, orden de las etapas, visitas, alojamientos, traslados y comidas de cada día.',
+    itinerary: [
+      {
+        label: 'Experiencia prevista', title: 'Las pirámides y los templos',
+        paragraphs: ['Vamos a acercarnos a la historia de Egipto y a descubrir sus templos, con buenos guías locales y tiempo para entender lo que estamos mirando.'],
+        pending: 'Sitios específicos, días de visita y servicios por completar.',
+      },
+      {
+        label: 'Experiencia prevista', title: 'Navegar por el Nilo',
+        paragraphs: ['El río Nilo forma parte del recorrido. Navegarlo será otra manera de acercarnos al país y disfrutar del viaje.'],
+        pending: 'Tramo de navegación, embarcación, duración y servicios por completar.',
+      },
+      {
+        label: 'Una noche prevista', title: 'Abu Simbel, con más calma',
+        paragraphs: ['Vamos a pasar una noche en Abu Simbel para darle más tiempo a esta parte del viaje.'],
+        pending: 'Fecha, alojamiento, visitas y traslados por completar.',
+      },
+      {
+        label: 'Cierre del viaje', title: 'Unos días en el Mar Rojo',
+        paragraphs: ['Después de tanta historia, nos esperan días para descansar, disfrutar de la playa y hacer snorkel.'],
+        pending: 'Localidad, cantidad de noches, alojamiento y actividades incluidas por completar.',
+      },
+    ],
+    mapIntro: 'Abu Simbel está identificado. El Nilo y el Mar Rojo se muestran como referencias regionales. Los puntos exactos de las otras visitas están por confirmar.',
+    places: [
+      { label: 'Abu Simbel', query: 'Abu Simbel temples Egypt', zoom: 13, detail: 'Una noche prevista en la propuesta.' },
+      { label: 'Río Nilo', query: 'Nile River Egypt', zoom: 5, detail: 'Referencia regional. Tramo de navegación por completar.' },
+      { label: 'Mar Rojo', query: 'Red Sea', zoom: 5, detail: 'Referencia regional. Localidad de la estadía por completar.' },
+    ],
+    // Opcional: URL de inserción de un Google My Maps propio, una vez creado.
+    myMapsEmbedUrl: null,
+    included: null,
+    excluded: null,
+    includedPending: 'Completar alojamientos, comidas, guías, entradas, excursiones y traslados incluidos en el valor del programa.',
+    excludedPending: 'Completar vuelos, seguros, visados, propinas, bebidas y cualquier otro gasto que deba abonarse por separado.',
+    practical: [
+      ['Punto de encuentro', null],
+      ['Alojamientos', 'Se prevé una noche en Abu Simbel. El detalle de hoteles y del resto de las noches está por completar.'],
+      ['Ritmo del viaje', 'El recorrido busca darle tiempo a cada lugar. El nivel de exigencia de las actividades está por completar.'],
+    ],
+    price: null,
+    priceBasis: null,
+    booking: null,
+    bookingPending: 'Completar moneda, valor por persona, base de habitación, seña, plazos, medios de pago, mínimo de participantes y condiciones de cancelación.',
+    faq: [
+      { q: '¿Puedo sumarme si viajo sola o solo?', a: 'Podés venir solo, en pareja o con amigos. La idea de Andariz es compartir el camino en un grupo chico, con espacio para que cada uno lo viva a su manera.', pending: 'Confirmar cómo se organizan las habitaciones en esta salida y la opción individual.' },
+      { q: '¿Quién nos acompaña durante el viaje?', a: 'Voy yo, Emi, acompañando personalmente al grupo durante todo el recorrido. También vamos a contar con buenos guías locales para conocer y entender los lugares que visitamos.' },
+      { q: '¿Cuándo viajamos y cuántos días dura?', pending: 'Completar fecha de salida, regreso, cantidad de días y noches.' },
+      { q: '¿Cuántas personas viajan?', a: 'La propuesta está pensada para un grupo chico.', pending: 'Completar capacidad máxima y mínimo necesario para confirmar la salida.' },
+      { q: '¿Los vuelos, traslados y comidas están incluidos?', pending: 'Completar el alcance de cada servicio y el aeropuerto de encuentro.' },
+      { q: '¿Qué documentación y requisitos necesito?', pending: 'Completar documentación, visado, seguro y requisitos de esta salida según nacionalidad y escalas.' },
+      { q: '¿Qué me conviene llevar y cómo es el ritmo?', pending: 'Completar recomendaciones de equipaje, vestimenta, clima de la fecha elegida y exigencia de las actividades.' },
+      { q: '¿Cómo reservo y cuáles son las condiciones?', pending: 'Completar precio, seña, plazos, formas de pago y condiciones de cancelación.' },
+    ],
+    closing: '¿Te venís a conocer Egipto conmigo?',
+    closingText: 'Contame qué te entusiasma de este viaje y conversamos sobre los detalles de la propuesta.',
+    sourceUrl: 'https://docs.google.com/document/d/1qdrk1t8Flme0sODlu1H7f0f1O-sBVB_N/edit',
+  },
+  {
+    id: 'amazonas',
+    slug: 'amazonas-en-grupo',
+    name: 'Amazonas',
+    country: 'Brasil',
+    subtitle: 'Una invitación a conocer el Amazonas desde adentro.',
+    intro: 'Ríos, selva y encuentros con su gente. Ocho días para compartir el lugar que fue mi casa durante más de trece años.',
+    note: 'Hay lugares que se\nconocen compartiendo.',
+    facts: [
+      ['Salida prevista', '5 al 12 de junio de 2027'],
+      ['Duración', '8 días · 7 noches'],
+      ['El grupo', '10 a 15 personas'],
+      ['Nos encontramos', 'Manaos, Brasil'],
+    ],
+    proposalTitle: 'El Amazonas que se convirtió en mi casa.',
+    proposal: [
+      'Después de vivir más de trece años en esta región, aprendí que la Amazonía también es su gente, sus historias, sus costumbres y una forma de vivir profundamente conectada con la naturaleza. Eso es lo que quiero compartir con vos.',
+      'Vamos a navegar por ríos e igarapés, caminar por la selva y conocer comunidades locales. A observar, escuchar y conversar. Y también a sentarnos frente al río y disfrutar de esos momentos en los que alcanza con estar ahí.',
+      'Elegí alojamientos y experiencias a partir de los lugares que conocí y de las personas con las que compartí tantos años. Viajamos en un grupo chico y voy a acompañarlos durante todo el recorrido, con ganas de seguir descubriendo cosas juntos.',
+    ],
+    quote: 'Por más que creamos conocer un lugar, siempre tiene algo nuevo para mostrarnos.',
+    experiences: [
+      ['El río como camino', 'Navegar desde Manaos, conocer el Encuentro de las Aguas y explorar los igarapés en canoa.'],
+      ['Quedarnos unos días', 'Cuatro noches en Tumbira, con Pousada Garrido como base para conocer la selva y a quienes viven ahí.'],
+      ['Compartir saberes', 'Caminar con guías locales, visitar una casa de farinha y participar de un taller de artesanías.'],
+    ],
+    photos: {
+      hero: { src: null, alt: 'El Amazonas brasileño', caption: 'Tu foto del Amazonas' },
+      story: { src: null, alt: 'Emi en el Amazonas', caption: 'Emi en el Amazonas' },
+      detail: { src: null, alt: 'Un encuentro en la comunidad', caption: 'Las personas del camino' },
+      gallery1: { src: null, alt: 'Navegación por los ríos del Amazonas', caption: 'El río como camino' },
+      gallery2: { src: null, alt: 'Pousada Garrido en Tumbira', caption: 'Nuestra casa en Tumbira' },
+      gallery3: { src: null, alt: 'Vida cotidiana de la comunidad', caption: 'Tiempo para compartir' },
+    },
+    itineraryIntro: 'Ocho días entre Manaos y Tumbira. Con tiempo para conocer, disfrutar y dejar lugar a lo que el Amazonas nos vaya mostrando.',
+    itineraryNote: 'El orden de las actividades en la selva puede variar según el clima, el nivel de los ríos y las recomendaciones de los guías locales.',
+    itinerary: [
+      {
+        label: 'Día 1 · 5 de junio', title: 'Bienvenidos a Manaos',
+        paragraphs: [
+          'En el aeropuerto nos estarán esperando para llevarnos al hotel. Este primer día es para instalarnos con tranquilidad y empezar a conocernos.',
+          'Para quienes lleguen temprano, les propongo una caminata de unas dos horas o dos horas y media por el centro histórico, los alrededores del Teatro Amazonas, el Mercado Municipal y el puerto. La tarde queda libre y, a la noche, quienes tengan ganas pueden sumarse a cenar en la ciudad.',
+        ],
+        stay: 'Manaos · hotel por completar',
+        included: 'Recepción en el aeropuerto, traslado al hotel y alojamiento.',
+        excluded: 'Almuerzo y cena.',
+        note: 'El paseo acompañado es opcional y está sujeto a los horarios de llegada.',
+      },
+      {
+        label: 'Día 2 · 6 de junio', title: 'Ríos que se encuentran',
+        paragraphs: [
+          'Después del desayuno salimos a navegar con un guía local. Visitaremos una comunidad flotante, conoceremos las victorias regias y aprenderemos sobre los delfines rosados desde una propuesta de observación respetuosa.',
+          'Almorzaremos en un restaurante flotante y conoceremos el Encuentro de las Aguas, donde el río Negro y el Solimões avanzan uno junto al otro. Regresamos a Manaos por la tarde y la noche queda libre.',
+        ],
+        stay: 'Manaos',
+        included: 'Desayuno, excursión fluvial con guía local y almuerzo. Alojamiento en Manaos según el programa.',
+        excluded: 'Cena.',
+      },
+      {
+        label: 'Día 3 · 7 de junio', title: 'Rumbo a Tumbira',
+        paragraphs: [
+          'Después del desayuno vamos al puerto y nos embarcamos rumbo a Tumbira. Nos esperan unas dos horas y media de navegación, entre nuevas orillas, pequeñas comunidades y largos tramos de vegetación.',
+          'Nuestra casa durante las próximas cuatro noches será Pousada Garrido, gestionada por gente de la comunidad. Tendremos tiempo para acomodarnos y conocer a quienes nos reciben. Desde la llegada, las comidas y actividades programadas en la posada están incluidas.',
+        ],
+        stay: 'Pousada Garrido · Tumbira',
+        included: 'Desayuno, traslado al puerto, navegación hasta Tumbira, alojamiento y comidas de la estadía en la posada.',
+      },
+      {
+        label: 'Días 4, 5 y 6 · 8 al 10 de junio', title: 'Vivir la Amazonía',
+        paragraphs: [
+          'Tendremos dos salidas por día con guías locales y tiempo entre los paseos para descansar, conversar o disfrutar del río.',
+          'Caminaremos por la selva primaria, navegaremos en canoas por los igarapés y haremos una salida nocturna. También recorreremos las islas de Anavilhanas y visitaremos la base del parque para conocer más sobre su conservación.',
+          'Los encuentros con la comunidad forman parte del viaje. En una casa de farinha aprenderemos cómo se transforma la mandioca en harina, y en un taller de artesanías conoceremos materiales y técnicas locales. Habrá tiempo para preguntar, escuchar y compartir.',
+        ],
+        stay: 'Pousada Garrido · Tumbira',
+        included: 'Alojamiento, todas las comidas, jugos durante las comidas, guías locales y actividades programadas.',
+        excluded: 'Bebidas alcohólicas y consumos personales.',
+        note: 'Las actividades se distribuyen entre estos tres días según las condiciones del río y el clima.',
+      },
+      {
+        label: 'Día 7 · 11 de junio', title: 'De regreso a Manaos',
+        paragraphs: [
+          'Después del desayuno nos despedimos de la posada. Alrededor de las nueve de la mañana emprendemos el regreso en embarcación hacia Manaos y luego vamos al hotel.',
+          'La tarde queda libre para descansar, hacer compras o visitar algún lugar pendiente. Voy a estar cerca para recomendarles opciones. Por la noche nos reunimos para una cena de despedida, para compartir anécdotas y brindar por estos días juntos.',
+        ],
+        stay: 'Manaos · hotel por completar',
+        included: 'Desayuno, traslado fluvial a Manaos, transporte al hotel, alojamiento y cena de despedida.',
+        excluded: 'Almuerzo.',
+      },
+      {
+        label: 'Día 8 · 12 de junio', title: 'Hasta la próxima, Amazonas',
+        paragraphs: [
+          'Después del desayuno preparamos las valijas para volver a casa. Nos llevamos días de río y selva, sabores nuevos y conversaciones compartidas.',
+          'Este es el Amazonas que quiero compartir con ustedes. Gracias por acompañarme y por ser parte de este viaje con Andariz.',
+        ],
+        included: 'Desayuno.',
+        pending: 'Confirmar el traslado de salida al aeropuerto y sus condiciones. El documento no lo detalla.',
+      },
+    ],
+    mapIntro: 'Ubicá los lugares mencionados en el recorrido. Elegí uno para verlo en Google Maps.',
+    places: [
+      { label: 'Manaos', query: 'Manaus Amazonas Brazil', zoom: 11, detail: 'Punto de encuentro y tres noches de alojamiento.' },
+      { label: 'Teatro Amazonas', query: 'Teatro Amazonas Manaus Brazil', zoom: 16, detail: 'Alrededores del teatro, durante el paseo opcional del primer día.' },
+      { label: 'Mercado Municipal', query: 'Mercado Municipal Manaus Brazil', zoom: 16, detail: 'Parte del paseo opcional por el centro histórico.' },
+      { label: 'Encuentro de las Aguas', query: 'Encontro das Aguas Manaus Brazil', zoom: 12, detail: 'Excursión fluvial del segundo día.' },
+      { label: 'Tumbira', query: 'Comunidade Tumbira Amazonas Brasil', zoom: 12, detail: 'Comunidad donde está Pousada Garrido, nuestra base durante cuatro noches.' },
+      { label: 'Anavilhanas', query: 'Parque Nacional de Anavilhanas Brasil', zoom: 9, detail: 'Referencia del parque. Recorrido por las islas y visita a su base.' },
+    ],
+    myMapsEmbedUrl: null,
+    included: [
+      '3 noches en Manaos y 4 noches en Pousada Garrido, en Tumbira.',
+      'Todos los desayunos y las comidas mencionadas en el itinerario, incluida la cena de despedida.',
+      'Pensión completa en Pousada Garrido, con jugos durante las comidas.',
+      'Recepción en el aeropuerto y traslado al hotel el día de llegada.',
+      'Traslados entre el hotel y el puerto, y navegación Manaos–Tumbira–Manaos.',
+      'Excursión fluvial del día 2 con guía local y almuerzo.',
+      'Dos salidas diarias con guías locales durante los días 4, 5 y 6, con las actividades descritas en el recorrido.',
+      'Mi acompañamiento, Emi, durante todo el viaje.',
+    ],
+    excluded: [
+      'Vuelos hasta y desde Manaos.',
+      'Seguro o asistencia al viajero.',
+      'Almuerzos y cenas que no figuran como incluidos.',
+      'Bebidas alcohólicas y consumos personales.',
+      'Comidas y actividades adicionales que no estén mencionadas como incluidas.',
+    ],
+    servicePending: 'Por confirmar con Emi: traslado al aeropuerto al finalizar el viaje.',
+    practical: [
+      ['Punto de encuentro', 'Aeropuerto de Manaos. Podés sumarte desde cualquier parte del mundo.'],
+      ['Vuelos', 'Se cotizan por separado. Podés comprarlos por tu cuenta o pedirnos ayuda. Coordiná los horarios con nosotros antes de emitirlos.'],
+      ['Seguro y salud', 'Andariz solicita asistencia al viajero para toda la estadía y vacunación contra la fiebre amarilla, salvo contraindicación médica. Consultá previamente con un profesional de salud.'],
+    ],
+    price: null,
+    priceBasis: 'Base doble. Opción de habitación individual a consultar.',
+    booking: 'La salida se confirma al llegar a diez participantes inscriptos. Antes de reservar, conversamos sobre los importes, los plazos y las condiciones.',
+    bookingPending: 'Completar moneda, valor por persona, monto de la seña, vencimientos y suplemento por habitación individual.',
+    faq: [
+      { q: '¿Puedo sumarme si viajo sola o solo?', a: '¡Sí, por supuesto! Podés viajar en base doble, compartiendo habitación. Nos ocupamos de organizar con quién, teniendo en cuenta edades, gustos y lugares de origen, buscando perfiles afines. Si preferís una habitación para vos, consultanos por la opción individual y su precio.' },
+      { q: '¿Cuántas personas viajamos y quién nos acompaña?', a: 'Viajamos entre diez y quince personas. La salida se confirma cuando llegamos a diez participantes inscriptos. Voy yo, Emi, durante todo el recorrido, y en las excursiones nos acompañan guías locales que conocen el río, la selva y las comunidades.' },
+      { q: '¿Cómo organizo mis vuelos?', a: 'Nos encontramos en el aeropuerto de Manaos y podés sumarte desde cualquier parte del mundo. Los vuelos se cotizan por separado. Podés contratarlos por tu cuenta o pedirnos ayuda. Antes de comprarlos, coordiná los horarios con nosotros y después envianos los datos para organizar tu llegada y tu salida.' },
+      { q: '¿Qué documentación y requisitos necesito?', a: 'Si sos argentino o argentina, podés viajar con DNI tarjeta vigente, en buen estado y último ejemplar emitido, o con pasaporte vigente. El DNI del celular no sirve para viajar. Si tenés otra nacionalidad o hacés escalas en otros países, consultanos para revisar los requisitos de tu recorrido.', extra: 'Para esta expedición, Andariz pide seguro o asistencia al viajero durante toda la estadía y vacunación contra la fiebre amarilla, salvo contraindicación médica. Consultá con un profesional de salud antes del viaje.', links: [{ label: 'Documentación de viaje · Migraciones', href: 'https://www.argentina.gob.ar/interior/migraciones/preguntas-frecuentes-ingreso-y-egreso-al-pais' }, { label: 'Información sanitaria · Ministerio de Salud', href: 'https://www.argentina.gob.ar/salud/fiebreamarilla' }] },
+      { q: '¿Qué me conviene llevar?', a: 'Ropa cómoda, liviana y de secado rápido. Para la selva, pantalones largos y mangas largas livianas, y calzado cerrado con buena suela. También sandalias para la posada, impermeable, traje de baño, gorro, protector solar y repelente.', extra: 'Sumá una botella reutilizable, mochila chica, linterna preferentemente frontal, bolsa impermeable para tus objetos y la medicación de uso habitual suficiente para todo el viaje. Priorizá lo que te resulte cómodo para caminar, navegar y disfrutar.' },
+      { q: '¿Cómo reservo y cuáles son las formas de pago?', a: 'Para reservar te pedimos una seña en efectivo. Antes de hacerla, te contamos los importes, los plazos y las condiciones de contratación. Después podés completar los pagos por transferencia o en efectivo.', pending: 'Completar monto de la seña, moneda y calendario de pagos.' },
+      { q: '¿Qué pasa si la salida o mi participación se cancelan?', a: 'Si no llegamos al mínimo de diez participantes y el viaje no se realiza, te devolvemos el 100 % de la seña. Si Andariz cancela la salida, te devolvemos el total de lo abonado.', extra: 'Si cancelás tu participación, la seña no tiene devolución, salvo los casos previstos por la normativa aplicable.' },
+      { q: '¿Puede cambiar el orden de las actividades?', a: 'Sí. Durante los días en la selva, el orden puede variar según el clima, el nivel de los ríos y las recomendaciones de los guías locales. Los días 4, 5 y 6 están previstos con dos salidas diarias y tiempo para descansar entre paseos.' },
+      { q: '¿Qué nivel de exigencia tienen las salidas?', a: 'El programa incluye caminatas por selva primaria y paseos en canoa.', pending: 'Completar duración y dificultad de las caminatas, requisitos de movilidad y alternativas para las actividades.' },
+    ],
+    closing: '¿Compartimos unos días en el Amazonas?',
+    closingText: 'Contame cómo te gustaría vivir este viaje. Te comparto los detalles y conversamos sobre lo que necesites saber antes de sumarte.',
+    sourceUrl: 'https://docs.google.com/document/d/1mbhJemVqtwrZiMtjeYcY-aFV3HQWWlzs/edit',
+  },
+];
+
+export function getTripBySlug(slug) {
+  return trips.find((trip) => trip.slug === slug) ?? null;
+}

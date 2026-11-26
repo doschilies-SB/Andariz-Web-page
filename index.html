@@ -16,6 +16,7 @@
   <link rel="preload" href="/assets/fonts/RanbergRoundedRough-Regular_demo-BF685f64ed35536.otf" as="font" type="font/otf" crossorigin>
   <link rel="preload" href="/assets/fonts/Reislust-97D7.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="/assets/fonts/calistoga-latin.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/photos/hero-amazonas.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="/src/styles.css">
   <script src="/src/main.js" type="module"></script>
 </head>
@@ -45,11 +46,13 @@
       <span class="motif motif-birds hero-birds" aria-hidden="true"></span>
       <span class="motif motif-fingerprint hero-fingerprint" aria-hidden="true"></span>
       <div class="hero-art">
-        <figure class="visual-slot hero-photo" data-visual-slot="hero" role="img" aria-label="Un barco navegando por el río Negro en el Amazonas, rodeado de selva">
+        <figure class="visual-slot hero-photo has-original" data-visual-slot="hero" role="img" aria-label="Un barco navegando por el río Negro en el Amazonas, rodeado de selva">
+          <img class="asset-original" src="/assets/photos/hero-amazonas.webp" alt="" width="1024" height="681" fetchpriority="high" decoding="async" aria-hidden="true" style="object-position:0% 50%">
           <div class="reference-image" aria-hidden="true"></div>
-          <div class="original-annotations" aria-hidden="true"><span class="tape"></span><span class="handwritten photo-note">sin apuro</span><img class="hero-palm" src="/assets/brand/hero-palm.png" alt="" width="480" height="643"><span class="location-label">RÍO NEGRO ·<br>BRASIL</span></div>
+          <div class="original-annotations" aria-hidden="true"><span class="tape"></span><span class="handwritten photo-note">sin apuro</span><img class="hero-palm" src="/assets/brand/hero-palm.webp" alt="" width="480" height="643" decoding="async"><span class="location-label">RÍO NEGRO ·<br>BRASIL</span></div>
         </figure>
-        <figure class="visual-slot nile-photo" data-visual-slot="nile" role="img" aria-label="Una faluca navega por el río Nilo frente a un templo egipcio">
+        <figure class="visual-slot nile-photo has-original" data-visual-slot="nile" role="img" aria-label="Una faluca navega por el río Nilo frente a un templo egipcio">
+          <img class="asset-original" src="/assets/photos/hero-nilo.webp" alt="" width="819" height="1024" decoding="async" aria-hidden="true" style="object-position:34% 55%">
           <div class="reference-image" aria-hidden="true"></div><figcaption class="original-annotations">NILO<br>EGIPTO</figcaption>
         </figure>
       </div>
@@ -63,7 +66,7 @@
         <p>Viví trece años en<br>Amazonas. Hoy quiero<br>compartir ese lugar<br>desde adentro.</p>
         <a class="text-link" href="#mi-historia" data-dialog="emi-dialog" aria-haspopup="dialog" aria-controls="emi-dialog">Te cuento mi historia <span aria-hidden="true">→</span></a>
       </div>
-      <figure class="visual-slot emi-photo" data-visual-slot="lodge" role="img" aria-label="Un lodge de madera a orillas del río, entre la vegetación amazónica"><div class="reference-image" aria-hidden="true"></div></figure>
+      <figure class="visual-slot emi-photo has-original" data-visual-slot="lodge" role="img" aria-label="Emi sonriendo frente a una laguna turquesa de montaña y una cascada"><img class="asset-original" src="/assets/photos/emi-laguna.webp" alt="" width="1024" height="415" loading="lazy" decoding="async" aria-hidden="true" style="object-position:50% 45%"><div class="reference-image" aria-hidden="true"></div></figure>
     </section>
 
     <section id="viajes" class="trips-section trips-showcase paper" aria-labelledby="trips-title">
@@ -81,14 +84,14 @@
           <div class="collage-piece collage-egypt">
             <span class="collage-tape tape-left" aria-hidden="true"></span>
             <figure class="collage-frame">
-              <div class="visual-slot egypt-photo" data-visual-slot="egypt" role="img" aria-label="Las pirámides de Egipto bajo la luz cálida del atardecer"><div class="reference-image" aria-hidden="true"></div></div>
+              <div class="visual-slot egypt-photo has-original" data-visual-slot="egypt" role="img" aria-label="La Gran Esfinge de Giza y las pirámides bajo el cielo despejado"><img class="asset-original" src="/assets/photos/home-esfinge.webp" alt="" width="1024" height="768" loading="lazy" decoding="async" aria-hidden="true" style="object-position:50% 56%"><div class="reference-image" aria-hidden="true"></div></div>
             </figure>
             <span class="collage-badge" aria-hidden="true"><span class="motif motif-connection"></span></span>
           </div>
           <div class="collage-piece collage-amazon">
             <span class="collage-tape tape-right" aria-hidden="true"></span>
             <figure class="collage-frame">
-              <div class="visual-slot amazon-photo" data-visual-slot="amazon" role="img" aria-label="Una canoa entra en un canal rodeado de selva"><div class="reference-image" aria-hidden="true"></div></div>
+              <div class="visual-slot amazon-photo has-original" data-visual-slot="amazon" role="img" aria-label="Una canoa navegando por el río Amazonas al atardecer"><img class="asset-original" src="/assets/photos/home-amazonas-atardecer.webp" alt="" width="1024" height="512" loading="lazy" decoding="async" aria-hidden="true" style="object-position:50% 50%"><div class="reference-image" aria-hidden="true"></div></div>
             </figure>
           </div>
         </div>
@@ -100,8 +103,9 @@
       <div class="custom-layout">
         <div class="custom-visual">
           <span class="motif motif-immersion custom-print" aria-hidden="true"></span>
+          <span class="collage-tape tape-custom" aria-hidden="true"></span>
           <figure class="collage-frame custom-frame">
-            <div class="visual-slot custom-photo" data-visual-slot="custom" role="img" aria-label="Una canoa entra en un canal amazónico rodeado de selva"><div class="reference-image" aria-hidden="true"></div></div>
+            <div class="visual-slot custom-photo has-original" data-visual-slot="custom" role="img" aria-label="Un muelle de madera sobre el río Amazonas al atardecer"><img class="asset-original" src="/assets/photos/home-amazonas-medida.webp" alt="" width="1024" height="682" loading="lazy" decoding="async" aria-hidden="true" style="object-position:50% 58%"><div class="reference-image" aria-hidden="true"></div></div>
           </figure>
         </div>
         <div class="custom-copy">

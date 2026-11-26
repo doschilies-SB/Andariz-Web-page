@@ -18,21 +18,21 @@ export const interests = Object.freeze({
 // Para sustituirla, indicar una ruta local; ver docs/RECURSOS_PENDIENTES.md.
 // El marco, la posición y la superposición se conservan en CSS.
 export const visualAssets = Object.freeze({
-  hero: '/assets/photos/hero-amazonas.jpg',
-  nile: '/assets/photos/hero-nilo.jpg',
-  lodge: null,
-  egypt: null,
-  amazon: null,
-  custom: null,
+  hero: '/assets/photos/hero-amazonas.webp',
+  nile: '/assets/photos/hero-nilo.webp',
+  lodge: '/assets/photos/emi-laguna.webp',
+  egypt: '/assets/photos/home-esfinge.webp',
+  amazon: '/assets/photos/home-amazonas-atardecer.webp',
+  custom: '/assets/photos/home-amazonas-medida.webp',
 });
 
 export const visualFocalPoints = Object.freeze({
   hero: '0% 50%',
   nile: '34% 55%',
-  lodge: '50% 50%',
-  egypt: '50% 50%',
+  lodge: '50% 45%',
+  egypt: '50% 56%',
   amazon: '50% 50%',
-  custom: '50% 50%',
+  custom: '50% 58%',
 });
 
 export function buildWhatsAppUrl({ name = '', interest = 'general', message = '' } = {}) {

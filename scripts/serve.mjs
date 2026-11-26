@@ -2,6 +2,8 @@ import http from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getTripBySlug, trips } from '../src/trips.mjs';
+import { renderTrip } from '../src/trip-template.mjs';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const production = process.argv.includes('--production');
@@ -13,6 +15,7 @@ const types = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=ut
 const routeMap = new Map([
   ['/', '/index.html'],
   ['/viajes-en-grupo', '/viajes-en-grupo.html'],
+  ...trips.map((trip) => [`/${trip.slug}`, `/${trip.slug}.html`]),
 ]);
 
 export function publicFile(pathname) {
@@ -21,7 +24,7 @@ export function publicFile(pathname) {
   if (decoded.includes('\0') || decoded.includes('\\')) return null;
   const normalized = decoded.length > 1 && decoded.endsWith('/') ? decoded.slice(0, -1) : decoded;
   const target = routeMap.get(normalized) ?? normalized;
-  if (!/^\/(?:index\.html|viajes-en-grupo\.html|404\.html|robots\.txt|(?:src|assets)\/[^\0]+)$/.test(target)) return null;
+  if (!/^\/(?:index\.html|viajes-en-grupo\.html|egipto-en-grupo\.html|amazonas-en-grupo\.html|404\.html|robots\.txt|(?:src|assets)\/[^\0]+)$/.test(target)) return null;
   const full = path.resolve(root, `.${target}`);
   if (!full.startsWith(root + path.sep)) return null;
   return full;
@@ -32,7 +35,15 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405); res.end(); return; }
     try {
       const file = publicFile(new URL(req.url, 'http://localhost').pathname);
-      if (!file || !(await stat(file)).isFile()) throw new Error('not found');
+      if (!file) throw new Error('not found');
+      const generatedTrip = !production ? getTripBySlug(path.basename(file, '.html')) : null;
+      if (generatedTrip) {
+        const html = renderTrip(generatedTrip);
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
+        res.end(req.method === 'HEAD' ? undefined : html);
+        return;
+      }
+      if (!(await stat(file)).isFile()) throw new Error('not found');
       const data = await readFile(file);
       res.writeHead(200, { 'Content-Type': types[path.extname(file)] || 'application/octet-stream', 'Cache-Control':'no-cache', 'X-Content-Type-Options':'nosniff' });
       res.end(req.method === 'HEAD' ? undefined : data);

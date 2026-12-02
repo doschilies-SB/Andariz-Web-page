@@ -160,7 +160,7 @@
 }
 .andariz-ticket__pending { max-width: 100%; }
 .andariz-ticket__days {
-  font-size: clamp(2.5rem, 3vw, 3.75rem);
+  font-size: clamp(1.85rem, 2.55vw, 3.2rem);
   line-height: 1.05;
   letter-spacing: -.065em;
   white-space: nowrap;
@@ -186,6 +186,12 @@
   min-width: 0;
   flex: 1;
 }
+.andariz-ticket__flags {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  flex-shrink: 0;
+}
 .andariz-ticket__flag {
   display: block;
   width: clamp(2.5rem, 4vw, 5.5rem);
@@ -195,6 +201,9 @@
   flex-shrink: 0;
   border: 0;
 }
+.andariz-ticket__flags .andariz-ticket__flag {
+  width: clamp(2.15rem, 3.2vw, 4.1rem);
+}
 .andariz-ticket__destination { min-width: 0; }
 .andariz-agenda .andariz-ticket__title {
   margin: 0;
@@ -202,6 +211,10 @@
   color: var(--ticket-ink);
   font: 400 clamp(2rem, 3.6vw, 4rem)/1.05 var(--ticket-display);
   letter-spacing: -.025em;
+}
+.andariz-ticket--egipto .andariz-ticket__title {
+  font-size: clamp(1.75rem, 2.85vw, 3.25rem);
+  line-height: 1.06;
 }
 .andariz-ticket__country {
   display: block;
@@ -239,6 +252,7 @@
   .andariz-agenda .andariz-ticket { min-height: 13rem; }
   .andariz-ticket__body { padding-block: 2rem 1.5rem; }
   .andariz-agenda .andariz-ticket__title { font-size: clamp(2rem, 6.5vw, 3.5rem); }
+  .andariz-agenda .andariz-ticket--egipto .andariz-ticket__title { font-size: clamp(1.75rem, 5.6vw, 2.9rem); }
   .andariz-ticket__date-label, .andariz-ticket__pending { font-size: 1rem; }
 }
 @media (max-width: 480px) {
@@ -247,12 +261,15 @@
   .andariz-agenda .andariz-ticket { --stub: 30%; --notch: 10px; min-height: 11rem; }
   .andariz-ticket__date { padding-inline: .375rem; gap: .4rem; }
   .andariz-ticket__date-label, .andariz-ticket__pending { font-size: clamp(.78rem, 3.5vw, .875rem); white-space: nowrap; }
-  .andariz-ticket__days { font-size: 2rem; }
+  .andariz-ticket__days { font-size: 1.6rem; }
   .andariz-ticket__month { font-size: .875rem; white-space: normal; }
   .andariz-ticket__body { padding: 1.5rem .875rem 1.25rem; gap: 1.25rem; }
   .andariz-ticket__identity { gap: .625rem; }
   .andariz-ticket__flag { width: 1.875rem; }
+  .andariz-ticket__flags { gap: .25rem; }
+  .andariz-ticket__flags .andariz-ticket__flag { width: 1.75rem; }
   .andariz-agenda .andariz-ticket__title { font-size: 2rem; }
+  .andariz-agenda .andariz-ticket--egipto .andariz-ticket__title { font-size: 1.65rem; }
   .andariz-ticket__country { font-size: 1rem; }
   .andariz-ticket__cta { font-size: 1rem; gap: .65rem; }
 }

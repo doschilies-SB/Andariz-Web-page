@@ -37,6 +37,10 @@ function header() {
 }
 
 function itineraryRow(day, index) {
+  const bodyParagraphs = day.paragraphs?.length ? paragraphs(day.paragraphs) : '';
+  const stageDays = day.days?.length
+    ? `<div class="stage-days">${day.days.map((item) => `<div class="stage-day"><p class="stage-day-heading"><span class="stage-day-num">${e(item.day)}</span> — ${e(item.title)}</p><p class="stage-day-text">${e(item.text)}</p></div>`).join('')}</div>`
+    : '';
   const services = [
     day.stay && `<div><dt>Dormimos en</dt><dd>${e(day.stay)}</dd></div>`,
     day.included && `<div><dt>Incluye</dt><dd>${e(day.included)}</dd></div>`,
@@ -44,18 +48,39 @@ function itineraryRow(day, index) {
   ].filter(Boolean).join('');
   return `<details class="day" ${index === 0 ? 'open' : ''}>
     <summary><span><span class="day-label">${e(day.label)}</span><span class="day-title">${e(day.title)}</span></span><span class="plus" aria-hidden="true"></span></summary>
-    <div class="day-body">${paragraphs(day.paragraphs)}${services ? `<dl class="day-services">${services}</dl>` : ''}${day.note ? `<p class="small-note">${e(day.note)}</p>` : ''}${day.pending ? pending(day.pending) : ''}</div>
+    <div class="day-body">${bodyParagraphs}${stageDays}${services ? `<dl class="day-services">${services}</dl>` : ''}${day.note ? `<p class="small-note">${e(day.note)}</p>` : ''}${day.pending ? pending(day.pending) : ''}</div>
   </details>`;
+}
+
+function renderPlaceButtons(places, startIndex = 0) {
+  return places.map((place, i) => `<button type="button" class="place-button" data-query="${e(place.query)}" data-zoom="${place.zoom}" data-description="${e(place.detail)}" aria-pressed="${startIndex + i === 0}">${e(place.label)}</button>`).join('');
 }
 
 function map(trip) {
   const first = trip.places[0];
   const mapUrl = trip.myMapsEmbedUrl || `https://maps.google.com/maps?q=${encodeURIComponent(first.query)}&z=${first.zoom}&hl=es&output=embed`;
   const external = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(first.query)}`;
+  let controlsHtml = '';
+  if (trip.places.some((place) => place.group)) {
+    const groups = [];
+    for (const place of trip.places) {
+      const last = groups[groups.length - 1];
+      if (last && last.name === place.group) last.items.push(place);
+      else groups.push({ name: place.group, items: [place] });
+    }
+    let idx = 0;
+    controlsHtml = `<div class="map-groups">${groups.map((group) => {
+      const html = `<div class="map-country-group"><p class="map-group-label">${e(group.name)}</p><div class="map-places" role="group" aria-label="Lugares en ${e(group.name)}">${renderPlaceButtons(group.items, idx)}</div></div>`;
+      idx += group.items.length;
+      return html;
+    }).join('')}</div>`;
+  } else {
+    controlsHtml = `<div class="map-places" role="group" aria-label="Elegir un lugar del recorrido">${renderPlaceButtons(trip.places, 0)}</div>`;
+  }
   return `<section class="map-section section-paper" id="mapa" aria-labelledby="map-title">
     <div class="wrap map-layout"><div class="map-copy">
       <p class="eyebrow">Para ubicarnos</p><h2 id="map-title">El viaje <br>en el mapa.</h2><p>${e(trip.mapIntro)}</p>
-      <div class="map-places" role="group" aria-label="Elegir un lugar del recorrido">${trip.places.map((place, i) => `<button type="button" class="place-button" data-query="${e(place.query)}" data-zoom="${place.zoom}" data-description="${e(place.detail)}" aria-pressed="${i === 0}">${e(place.label)}</button>`).join('')}</div>
+      ${controlsHtml}
     </div><div class="map-collage"><span class="sheet-tape map-tape" aria-hidden="true"></span><div class="map-paper"><span class="torn-sheet-bg" aria-hidden="true"></span>
       <iframe id="trip-map" src="${e(mapUrl)}" title="Ubicación de ${e(first.label)} en Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       <div class="map-caption"><p id="place-description" aria-live="polite">${e(first.detail)}</p><a id="map-external" href="${e(external)}" target="_blank" rel="noopener noreferrer">Abrir en Google Maps</a></div>
@@ -63,9 +88,25 @@ function map(trip) {
   </section>`;
 }
 
+function practicalCard(entry) {
+  if (Array.isArray(entry)) {
+    const [title, text] = entry;
+    return `<article><h3>${e(title)}</h3>${text ? `<p>${e(text)}</p>` : pending('Completar lugar, aeropuerto y horarios de encuentro.')}</article>`;
+  }
+  const hotelsHtml = entry.hotels?.length
+    ? `<ul class="practical-hotels">${entry.hotels.map((h) => `<li><span>${e(h.place)}:</span> <a href="${e(h.href)}" target="_blank" rel="noopener noreferrer">${e(h.name)} ↗</a></li>`).join('')}</ul>`
+    : '';
+  return `<article><h3>${e(entry.title)}</h3>${entry.text ? `<p>${e(entry.text)}</p>` : ''}${hotelsHtml}${entry.note ? `<p class="practical-note">${e(entry.note)}</p>` : ''}</article>`;
+}
+
 function faq(question) {
+  const mainParagraphs = question.paragraphs?.length
+    ? paragraphs(question.paragraphs)
+    : `${question.a ? `<p>${e(question.a)}</p>` : ''}${question.extra ? `<p>${e(question.extra)}</p>` : ''}`;
+  const itemsHtml = question.items?.length ? list(question.items) : '';
+  const afterHtml = question.afterItems ? `<p>${e(question.afterItems)}</p>` : '';
   return `<details class="question"><summary><span>${e(question.q)}</span><span class="plus" aria-hidden="true"></span></summary>
-    <div class="answer">${question.a ? `<p>${e(question.a)}</p>` : ''}${question.extra ? `<p>${e(question.extra)}</p>` : ''}${question.pending ? pending(question.pending) : ''}${question.links ? `<div class="answer-sources">${question.links.map((link) => `<a href="${e(link.href)}" target="_blank" rel="noopener noreferrer">${e(link.label)}</a>`).join('')}</div>` : ''}</div>
+    <div class="answer">${mainParagraphs}${itemsHtml}${afterHtml}${question.pending ? pending(question.pending) : ''}${question.links ? `<div class="answer-sources">${question.links.map((link) => `<a href="${e(link.href)}" target="_blank" rel="noopener noreferrer">${e(link.label)}</a>`).join('')}</div>` : ''}</div>
   </details>`;
 }
 
@@ -97,7 +138,7 @@ function sharedDialogs(trip) {
         <label for="traveler-name">Tu nombre <span>(opcional)</span></label>
         <input id="traveler-name" name="name" autocomplete="given-name" maxlength="80" placeholder="¿Cómo te llamás?">
         <label for="travel-interest">Me gustaría saber más de...</label>
-        <select id="travel-interest" name="interest"><option value="general">Todavía estoy descubriendo</option><option value="egipto" ${interest === 'egipto' ? 'selected' : ''}>Egipto en grupo</option><option value="amazonas" ${interest === 'amazonas' ? 'selected' : ''}>Amazonas en grupo</option><option value="medida">Amazonas a mi medida</option></select>
+        <select id="travel-interest" name="interest"><option value="general">Todavía estoy descubriendo</option><option value="egipto" ${interest === 'egipto' ? 'selected' : ''}>Egipto y Jordania en grupo</option><option value="amazonas" ${interest === 'amazonas' ? 'selected' : ''}>Amazonas en grupo</option><option value="medida">Amazonas a mi medida</option></select>
         <label for="travel-message">¿Algo que quieras contarme? <span>(opcional)</span></label>
         <textarea id="travel-message" name="message" rows="3" maxlength="1500" placeholder="Tengo ganas de viajar... "></textarea>
         <button type="submit" class="button button-burgundy">Seguir por WhatsApp <span aria-hidden="true">↗</span></button>
@@ -137,8 +178,23 @@ function sharedDialogs(trip) {
 export function renderTrip(trip) {
   const contactUrl = whatsapp(trip);
   const otherSlug = trip.id === 'egipto' ? 'amazonas-en-grupo' : 'egipto-en-grupo';
-  const otherName = trip.id === 'egipto' ? 'Amazonas' : 'Egipto';
+  const otherName = trip.id === 'egipto' ? 'Amazonas' : 'Egipto y Jordania';
   const interest = trip.id === 'amazonas' ? 'amazonas' : 'egipto';
+  const includedTitle = trip.includedTitle || 'Qué incluye';
+  const excludedTitle = trip.excludedTitle || 'Qué no incluye';
+  const mealsHtml = trip.includedMeals
+    ? `<div class="service-subblock"><h4>${e(trip.includedMeals.title)}</h4><ul>${trip.includedMeals.items.map((m) => `<li><span class="meal-place">${e(m.place)}</span> ${e(m.text)}</li>`).join('')}</ul></div>`
+    : '';
+  const bookingHtml = Array.isArray(trip.booking)
+    ? paragraphs(trip.booking)
+    : (trip.booking ? `<p>${e(trip.booking)}</p>` : '<p>Contame qué te gustaría saber y conversamos sobre esta propuesta.</p>');
+  const confirmationHtml = trip.groupConfirmation
+    ? `<div class="group-confirmation"><h3>${e(trip.groupConfirmation.title)}</h3><p>${e(trip.groupConfirmation.text)}</p></div>`
+    : '';
+  const priceHeading = trip.price || trip.priceHeadline || 'Por completar';
+  const priceBodyHtml = trip.priceParagraphs?.length
+    ? paragraphs(trip.priceParagraphs)
+    : (trip.priceBasis ? `<p>${e(trip.priceBasis)}</p>` : '');
 
   return `<!doctype html>
 <html lang="es-AR">
@@ -178,12 +234,12 @@ export function renderTrip(trip) {
       <div class="wrap experience-list">${trip.experiences.map(([title, text]) => `<article><h3>${e(title)}</h3><p>${e(text)}</p></article>`).join('')}</div>
     </section>
     <section class="itinerary section-paper" id="recorrido" aria-labelledby="itinerary-title">
-      <div class="wrap itinerary-layout"><div class="itinerary-heading"><p class="eyebrow">Nuestro recorrido</p><h2 id="itinerary-title">El viaje, <br>paso a paso.</h2><p>${e(trip.itineraryIntro)}</p><button class="text-button" type="button" id="expand-days" aria-expanded="false">Abrir todo el recorrido</button><span class="brand-motif motif-fingerprint" aria-hidden="true"></span></div><div class="itinerary-days">${trip.itineraryPending ? pending(trip.itineraryPending) : ''}${trip.itinerary.map(itineraryRow).join('')}${trip.itineraryNote ? `<p class="itinerary-note">${e(trip.itineraryNote)}</p>` : ''}</div></div>
+      <div class="wrap itinerary-layout"><div class="itinerary-heading"><p class="eyebrow">Nuestro recorrido</p><h2 id="itinerary-title">El viaje, <br>paso a paso.</h2><p>${e(trip.itineraryIntro)}</p><button class="text-button" type="button" id="expand-days" aria-expanded="false">Abrir todo el recorrido</button><span class="brand-motif motif-fingerprint" aria-hidden="true"></span></div><div class="itinerary-days">${trip.itineraryPending ? pending(trip.itineraryPending) : ''}${trip.itinerary.map(itineraryRow).join('')}${trip.itineraryClosing ? `<p class="itinerary-closing">${e(trip.itineraryClosing)}</p>` : ''}${trip.itineraryNote ? `<p class="itinerary-note">${e(trip.itineraryNote)}</p>` : ''}</div></div>
     </section>
     ${map(trip)}
     <section class="gallery section-paper" aria-label="Fotografías del viaje"><div class="wrap"><blockquote>${e(trip.quote)}<cite>Emi</cite></blockquote><div class="gallery-photos">${['gallery1', 'gallery2', 'gallery3'].map((key) => photo(trip.photos[key], key)).join('')}</div></div></section>
-    <section class="services section-paper" id="incluye" aria-labelledby="services-title"><div class="wrap"><p class="eyebrow">Para organizarte</p><h2 id="services-title">Tu viaje, en detalle.</h2><div class="services-grid"><div class="service-sheet-wrap"><span class="sheet-tape tape-included" aria-hidden="true"></span><article class="service-sheet included"><span class="torn-sheet-bg" aria-hidden="true"></span><h3>Qué incluye</h3>${trip.included ? list(trip.included) : pending(trip.includedPending)}</article></div><div class="service-sheet-wrap"><span class="sheet-tape tape-excluded" aria-hidden="true"></span><article class="service-sheet excluded"><span class="torn-sheet-bg" aria-hidden="true"></span><h3>Qué no incluye</h3>${trip.excluded ? list(trip.excluded) : pending(trip.excludedPending)}${trip.servicePending ? pending(trip.servicePending) : ''}</article></div></div><div class="practical-grid">${trip.practical.map(([title, text]) => `<article><h3>${e(title)}</h3>${text ? `<p>${e(text)}</p>` : pending('Completar lugar, aeropuerto y horarios de encuentro.')}</article>`).join('')}</div></div></section>
-    <section class="price-section section-paper" id="valor" aria-labelledby="price-title"><div class="wrap price-layout"><div><p class="eyebrow">Para sumarte</p><h2 id="price-title">Hablemos<br>de tu lugar.</h2>${trip.booking ? `<p>${e(trip.booking)}</p>` : '<p>Contame qué te gustaría saber y conversamos sobre esta propuesta.</p>'}</div><div class="price-collage"><span class="sheet-tape tape-price" aria-hidden="true"></span><div class="price-paper"><span class="torn-sheet-bg" aria-hidden="true"></span><p class="eyebrow">Valor del viaje</p><p class="price-value">${trip.price ? e(trip.price) : 'Por completar'}</p>${trip.priceBasis ? `<p>${e(trip.priceBasis)}</p>` : ''}${pending(trip.bookingPending)}<a class="button" href="${e(contactUrl)}" data-contact="${interest}" aria-haspopup="dialog" aria-controls="contact-dialog" target="_blank" rel="noopener noreferrer">Consultar con Emi</a></div></div></div></section>
+    <section class="services section-paper" id="incluye" aria-labelledby="services-title"><div class="wrap"><p class="eyebrow">Para organizarte</p><h2 id="services-title">Tu viaje, en detalle.</h2><div class="services-grid"><div class="service-sheet-wrap"><span class="sheet-tape tape-included" aria-hidden="true"></span><article class="service-sheet included"><span class="torn-sheet-bg" aria-hidden="true"></span><h3>${e(includedTitle)}</h3>${trip.included ? list(trip.included) : pending(trip.includedPending)}${mealsHtml}</article></div><div class="service-sheet-wrap"><span class="sheet-tape tape-excluded" aria-hidden="true"></span><article class="service-sheet excluded"><span class="torn-sheet-bg" aria-hidden="true"></span><h3>${e(excludedTitle)}</h3>${trip.excluded ? list(trip.excluded) : pending(trip.excludedPending)}${trip.servicePending ? pending(trip.servicePending) : ''}</article></div></div><div class="practical-grid">${trip.practical.map(practicalCard).join('')}</div></div></section>
+    <section class="price-section section-paper" id="valor" aria-labelledby="price-title"><div class="wrap price-layout"><div><p class="eyebrow">Para sumarte</p><h2 id="price-title">Hablemos<br>de tu lugar.</h2>${bookingHtml}${confirmationHtml}</div><div class="price-collage"><span class="sheet-tape tape-price" aria-hidden="true"></span><div class="price-paper"><span class="torn-sheet-bg" aria-hidden="true"></span><p class="eyebrow">${e(trip.priceEyebrow || 'Valor del viaje')}</p><p class="price-value">${e(priceHeading)}</p>${priceBodyHtml}${trip.bookingPending ? pending(trip.bookingPending) : ''}<a class="button" href="${e(contactUrl)}" data-contact="${interest}" aria-haspopup="dialog" aria-controls="contact-dialog" target="_blank" rel="noopener noreferrer">Consultar con Emi</a></div></div></div></section>
     <section class="faq-section section-paper" id="preguntas" aria-labelledby="faq-title"><div class="wrap faq-layout"><div><p class="eyebrow">Antes de viajar</p><h2 id="faq-title">Lo que quizás<br>te estés preguntando.</h2><p>Si te queda alguna duda, escribime y lo conversamos.</p><a class="trip-text-link" href="${e(contactUrl)}" data-contact="${interest}" aria-haspopup="dialog" aria-controls="contact-dialog" target="_blank" rel="noopener noreferrer">Hacerle una pregunta a Emi</a></div><div class="questions">${trip.faq.map(faq).join('')}</div></div></section>
     <section class="contact-section section-paper" id="conversemos" aria-labelledby="contact-title"><div class="wrap contact-layout"><div><p class="eyebrow">El viaje empieza con una charla</p><h2 id="contact-title">${e(trip.closing)}</h2></div><div><p>${e(trip.closingText)}</p><a class="button" href="${e(contactUrl)}" data-contact="${interest}" aria-haspopup="dialog" aria-controls="contact-dialog" target="_blank" rel="noopener noreferrer">Escribime por WhatsApp</a><a class="email-link" href="mailto:${e(contact.email)}">${e(contact.email)}</a></div><span class="brand-motif motif-birds" aria-hidden="true"></span></div></section>
   </main>

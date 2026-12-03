@@ -16,8 +16,12 @@ function whatsapp(trip) {
 
 function photo(slot, name, extraClass = '') {
   const src = slot.src ? (slot.src.startsWith('/') ? slot.src : `/${slot.src}`) : null;
+  const w = slot.width || 800;
+  const h = slot.height || 1000;
+  const loading = name === 'hero' ? 'eager" fetchpriority="high' : 'lazy';
+  const posAttr = slot.position ? ` style="object-position:${e(slot.position)}"` : '';
   const image = src
-    ? `<img src="${e(src)}" alt="${e(slot.alt)}" loading="lazy" width="800" height="1000">`
+    ? `<img src="${e(src)}" alt="${e(slot.alt)}" loading="${loading}" decoding="async" width="${w}" height="${h}"${posAttr}>`
     : `<div class="photo-empty" role="img" aria-label="Espacio reservado para ${e(slot.alt)}"><span>Foto por cargar</span></div>`;
   return `<figure class="photo ${extraClass}" data-photo="${name}"><div class="photo-surface">${image}</div><figcaption>${e(slot.caption)}</figcaption></figure>`;
 }

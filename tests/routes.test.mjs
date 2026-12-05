@@ -8,6 +8,9 @@ test('La ruta raíz, /viajes-en-grupo y los detalles de viaje resuelven sus HTML
   assert.equal(path.basename(publicFile('/viajes-en-grupo')), 'viajes-en-grupo.html');
   assert.equal(path.basename(publicFile('/viajes-en-grupo/')), 'viajes-en-grupo.html');
   assert.equal(path.basename(publicFile('/viajes-en-grupo.html')), 'viajes-en-grupo.html');
+  assert.equal(path.basename(publicFile('/amazonas-a-tu-medida')), 'amazonas-a-tu-medida.html');
+  assert.equal(path.basename(publicFile('/amazonas-a-tu-medida/')), 'amazonas-a-tu-medida.html');
+  assert.equal(path.basename(publicFile('/amazonas-a-tu-medida.html')), 'amazonas-a-tu-medida.html');
   assert.equal(path.basename(publicFile('/egipto-en-grupo')), 'egipto-en-grupo.html');
   assert.equal(path.basename(publicFile('/egipto-en-grupo/')), 'egipto-en-grupo.html');
   assert.equal(path.basename(publicFile('/egipto-en-grupo.html')), 'egipto-en-grupo.html');

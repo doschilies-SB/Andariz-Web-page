@@ -8,14 +8,14 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'dist');
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
-for (const file of ['index.html', 'viajes-en-grupo.html', 'assets', '404.html', 'robots.txt']) {
+for (const file of ['index.html', 'viajes-en-grupo.html', 'amazonas-a-tu-medida.html', 'assets', '404.html', 'robots.txt']) {
   await cp(path.join(root, file), path.join(output, file), { recursive: true });
 }
 await mkdir(path.join(output, 'src'), { recursive: true });
-for (const file of ['styles.css', 'group-travel.css', 'trip-detail.css', 'main.js', 'group-travel.js', 'trip-detail.js', 'config.js']) {
+for (const file of ['styles.css', 'group-travel.css', 'trip-detail.css', 'amazonas-medida.css', 'main.js', 'group-travel.js', 'trip-detail.js', 'testimonios.js', 'config.js']) {
   await cp(path.join(root, 'src', file), path.join(output, 'src', file));
 }
 for (const trip of trips) {
   await writeFile(path.join(output, `${trip.slug}.html`), renderTrip(trip));
 }
-console.log(`Sitio generado en dist/ (home, viajes-en-grupo y ${trips.length} viajes). Sin dependencias de producción.`);
+console.log(`Sitio generado en dist/ (home, viajes-en-grupo, amazonas-a-tu-medida y ${trips.length} viajes). Sin dependencias de producción.`);

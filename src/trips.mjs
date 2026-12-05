@@ -6,6 +6,8 @@ import { siteConfig } from './config.js';
 export const contact = Object.freeze({
   whatsapp: siteConfig.whatsapp,
   email: siteConfig.email,
+  instagram: siteConfig.instagram,
+  facebook: siteConfig.facebook,
 });
 
 export const trips = [
@@ -213,7 +215,7 @@ export const trips = [
     includedMeals: {
       title: '¿Y las comidas?',
       items: [
-        { place: 'El Cairo:', text: 'desayunos y dos almuerzos, durante las visitas al Barrio Copto y a Guiza.' },
+        { place: 'El Cairo:', text: 'desayunos y tres almuerzos, durante las visitas al Barrio Copto, Guiza y Menfis y Saqqara.' },
         { place: 'Abu Simbel y crucero por el Nilo:', text: 'pensión completa (desayuno, almuerzo y cena).' },
         { place: 'Jordania:', text: 'desayunos y cenas. Una botella pequeña de agua por persona durante los recorridos de los días de visitas.' },
       ],
@@ -288,7 +290,7 @@ export const trips = [
         q: '¿Los vuelos, traslados y comidas están incluidos?',
         paragraphs: [
           '¡Sí! El viaje incluye los vuelos internacionales desde Argentina con Ethiopian Airlines, los vuelos internos en Egipto y el vuelo de El Cairo a Ammán, además de todos los traslados privados y transportes previstos en el itinerario.',
-          'En cuanto a las comidas, están incluidos todos los desayunos, dos almuerzos durante nuestra estadía en El Cairo (en las visitas al Barrio Copto y a Guiza), pensión completa en Abu Simbel y durante el crucero por el Nilo, y todas las cenas en Jordania (además de una botella pequeña de agua por persona en los días de visitas allá).',
+          'En cuanto a las comidas, están incluidos todos los desayunos, tres almuerzos durante nuestra estadía en El Cairo (en las visitas al Barrio Copto, Guiza y Menfis y Saqqara), pensión completa en Abu Simbel y durante el crucero por el Nilo, y todas las cenas en Jordania (además de una botella pequeña de agua por persona en los días de visitas allá).',
           'El resto de las comidas quedan libres, para que también tengas la oportunidad de elegir dónde comer y descubrir la gastronomía local. Las bebidas no están incluidas.',
         ],
       },

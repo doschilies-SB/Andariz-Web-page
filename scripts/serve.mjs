@@ -15,6 +15,7 @@ const types = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=ut
 const routeMap = new Map([
   ['/', '/index.html'],
   ['/viajes-en-grupo', '/viajes-en-grupo.html'],
+  ['/amazonas-a-tu-medida', '/amazonas-a-tu-medida.html'],
   ...trips.map((trip) => [`/${trip.slug}`, `/${trip.slug}.html`]),
 ]);
 
@@ -24,7 +25,7 @@ export function publicFile(pathname) {
   if (decoded.includes('\0') || decoded.includes('\\')) return null;
   const normalized = decoded.length > 1 && decoded.endsWith('/') ? decoded.slice(0, -1) : decoded;
   const target = routeMap.get(normalized) ?? normalized;
-  if (!/^\/(?:index\.html|viajes-en-grupo\.html|egipto-en-grupo\.html|amazonas-en-grupo\.html|404\.html|robots\.txt|(?:src|assets)\/[^\0]+)$/.test(target)) return null;
+  if (!/^\/(?:index\.html|viajes-en-grupo\.html|amazonas-a-tu-medida\.html|egipto-en-grupo\.html|amazonas-en-grupo\.html|404\.html|robots\.txt|(?:src|assets)\/[^\0]+)$/.test(target)) return null;
   const full = path.resolve(root, `.${target}`);
   if (!full.startsWith(root + path.sep)) return null;
   return full;

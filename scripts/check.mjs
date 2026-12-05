@@ -7,12 +7,13 @@ import { trips } from '../src/trips.mjs';
 import { renderTrip } from '../src/trip-template.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const staticPages = ['index.html', 'viajes-en-grupo.html'];
-const routePaths = new Set(['/', '/viajes-en-grupo', ...trips.map((trip) => `/${trip.slug}`)]);
+const staticPages = ['index.html', 'viajes-en-grupo.html', 'amazonas-a-tu-medida.html'];
+const routePaths = new Set(['/', '/viajes-en-grupo', '/amazonas-a-tu-medida', ...trips.map((trip) => `/${trip.slug}`)]);
 const css = [
   await readFile(path.join(root, 'src/styles.css'), 'utf8'),
   await readFile(path.join(root, 'src/group-travel.css'), 'utf8'),
   await readFile(path.join(root, 'src/trip-detail.css'), 'utf8'),
+  await readFile(path.join(root, 'src/amazonas-medida.css'), 'utf8'),
 ].join('\n');
 const errors = [];
 const resources = new Set([
@@ -49,7 +50,7 @@ for (const resource of resources) {
   try { if (!(await stat(path.join(root, resource))).isFile()) throw new Error(); }
   catch { errors.push(`Falta el recurso ${resource}`); }
 }
-for (const file of ['src/main.js','src/group-travel.js','src/trip-detail.js','src/config.js','src/trips.mjs','src/trip-template.mjs','scripts/build.mjs','scripts/serve.mjs']) {
+for (const file of ['src/main.js','src/group-travel.js','src/trip-detail.js','src/testimonios.js','src/config.js','src/trips.mjs','src/trip-template.mjs','scripts/build.mjs','scripts/serve.mjs']) {
   try { execFileSync(process.execPath, ['--check', path.join(root, file)], { stdio:'pipe' }); }
   catch { errors.push(`Error de sintaxis en ${file}`); }
 }

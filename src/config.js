@@ -4,6 +4,8 @@ export const siteConfig = Object.freeze({
   whatsapp: '5493537327836',
   whatsappDisplay: '+54 9 3537 32-7836',
   email: 'andarizexpediciones@gmail.com',
+  instagram: 'https://www.instagram.com/andarizxemigarcia?evlk=MTZ0anowdnppc3pibg%3D%3D&utm_source=qr',
+  facebook: 'https://www.facebook.com/share/19wA8hNPBF/?mibextid=wwXIfr',
 });
 
 export const interests = Object.freeze({

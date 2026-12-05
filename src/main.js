@@ -131,6 +131,9 @@ if (contactForm && status) {
 document.querySelectorAll('[data-contact]').forEach((link) => {
   link.href = buildWhatsAppUrl({ interest: link.dataset.contact });
 });
+document.querySelectorAll('[data-whatsapp]').forEach((link) => {
+  link.href = buildWhatsAppUrl({ interest: link.dataset.whatsapp });
+});
 document.querySelectorAll('a[href^="mailto:"]').forEach((link) => {
   link.href = `mailto:${siteConfig.email}`;
   if (link.textContent.includes('@')) link.textContent = siteConfig.email;

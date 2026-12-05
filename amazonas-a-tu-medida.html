@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ebe5d5">
+  <title>Amazonas a tu medida · Andariz Expediciones</title>
+  <meta name="description" content="Armá con Emi tu viaje a medida al Amazonas brasileño. Hoteles de selva, comunidades y expediciones por el río, según tus intereses, tus días y tu presupuesto.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Amazonas a tu medida · Andariz Expediciones">
+  <meta property="og:description" content="Armá con Emi tu viaje a medida al Amazonas brasileño. Hoteles de selva, comunidades y expediciones por el río, según tus intereses, tus días y tu presupuesto.">
+  <meta property="og:image" content="/assets/photos/home-amazonas-medida.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ranberg-web.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/fonts/reislust-web.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/fonts/caveat-latin.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/src/styles.css">
+  <link rel="stylesheet" href="/src/amazonas-medida.css">
+  <script src="/src/main.js" type="module"></script>
+  <script src="/src/testimonios.js" defer></script>
+</head>
+<body class="andariz-medida">
+  <a class="skip-link" href="#contenido">Ir al contenido</a>
+  <div class="page">
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Andariz Expediciones, viajes que dejan huella — inicio">
+      <img src="/assets/brand/logo.svg" alt="Andariz" width="188" height="58">
+    </a>
+    <div class="header-actions">
+      <div class="header-social" aria-label="Redes sociales">
+        <a class="social-link social-instagram" href="https://www.instagram.com/andarizxemigarcia?evlk=MTZ0anowdnppc3pibg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Andariz">
+          <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="social-link social-facebook" href="https://www.facebook.com/share/19wA8hNPBF/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Andariz">
+          <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm2.6 6.2h-1.6c-.5 0-.8.3-.8.9v1.5h2.3l-.3 2.4h-2v6.6h-2.5V13h-2v-2.4h2V8.9c0-2 1.2-3.2 3-3.2.8 0 1.6.1 1.9.2v2.3Z" clip-rule="evenodd"/></svg>
+        </a>
+      </div>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="navigation"><span>Menú</span><span class="menu-lines" aria-hidden="true"></span></button>
+    </div>
+    <nav id="navigation" aria-label="Navegación principal">
+      <a href="/viajes-en-grupo">Viajes</a>
+      <a href="#emi" data-dialog="emi-dialog" aria-haspopup="dialog" aria-controls="emi-dialog">Sobre Emi</a>
+      <a href="#bitacora" data-dialog="journal-dialog" aria-haspopup="dialog" aria-controls="journal-dialog">Bitácora</a>
+      <a href="#contacto">Conversemos</a>
+    </nav>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section class="tapa hoja" aria-labelledby="titulo">
+      <div class="ancho tapa-grid">
+        <div class="tapa-texto">
+          <p class="rotulo">Viajes a tu medida</p>
+          <h1 id="titulo">Amazonas <span>a tu medida</span></h1>
+          <p>Cuando alguien me dice que tiene ganas de viajar al Amazonas, lo primero que le pregunto es qué tipo de experiencia está buscando.</p>
+          <a class="text-link custom-cta" href="https://wa.me/5493537327836?text=Hola%2C%20Emi.%0A%0AMe%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20Amazonas%20a%20mi%20medida." data-whatsapp="medida" target="_blank" rel="noopener noreferrer">Armemos tu viaje <span class="flecha" aria-hidden="true">→</span></a>
+        </div>
+        <div class="tapa-arte">
+          <span class="motivo inmersion" aria-hidden="true"></span>
+          <!-- Espacio portada-rio-negro: al cargar la foto propia del río Negro, insertar <img> dentro de .ventana con alt descriptivo, width y height, y retirar aria-hidden de .ventana. -->
+          <figure class="postal foto-tapa" data-foto="portada-rio-negro">
+            <div class="collage-frame custom-frame">
+              <div class="ventana" aria-hidden="true"></div>
+              <span class="collage-tape" aria-hidden="true"></span>
+            </div>
+            <figcaption>Río Negro, Brasil</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <nav class="indice" aria-label="En esta página">
+      <div class="ancho">
+        <a href="#propuesta">La propuesta</a>
+        <a href="#trayectoria">Mi experiencia</a>
+        <a href="#formas">Formas de viajar</a>
+        <a href="#epocas">Cuándo viajar</a>
+        <a href="#pasos">Cómo lo armamos</a>
+      </div>
+    </nav>
+
+    <section id="propuesta" class="propuesta hoja bloque" aria-labelledby="h-propuesta">
+      <div class="ancho propuesta-grid">
+        <div class="col-titulo">
+          <h2 id="h-propuesta">¿Qué Amazonas querés conocer?</h2>
+          <!-- Espacio propuesta-amazonas: al cargar el segundo paisaje del Amazonas, insertar <img> dentro de .ventana con alt, width y height, y retirar aria-hidden de .ventana. -->
+          <figure class="postal foto-paisaje" data-foto="propuesta-amazonas">
+            <div class="collage-frame">
+              <div class="ventana" aria-hidden="true"></div>
+              <span class="collage-tape" aria-hidden="true"></span>
+            </div>
+            <figcaption>Amazonas brasileño</figcaption>
+          </figure>
+        </div>
+        <div class="prosa carta">
+          <p>¿Un hotel de selva con todas las comodidades? ¿Una experiencia en una comunidad de ribereños? ¿Una expedición en barco? ¿Un viaje en familia, en pareja o con amigos?</p>
+          <p>El Amazonas brasileño es inmenso y las posibilidades son muchísimas. Incluso viajar en distintas épocas del año puede significar vivir experiencias completamente diferentes.</p>
+          <p>Desde Andariz te propongo armar un viaje personalizado, teniendo en cuenta tus intereses, la cantidad de días que tenés disponibles y tu presupuesto.</p>
+          <p>Te voy a recomendar dónde alojarte, qué lugares conocer, cuándo viajar y cómo organizar tu recorrido.</p>
+          <p class="frase">No hace falta que tengas todo definido. Para eso lo charlamos y lo diseñamos juntos.</p>
+          <p class="signature">Emi</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="trayectoria" class="trayectoria hoja borde bloque" aria-labelledby="h-trayectoria">
+      <div class="ancho historia-grid">
+        <div class="retratos">
+          <!-- Espacio emi-en-el-rio: al cargar la foto vertical de Emi trabajando en la selva o navegando, insertar <img> dentro de .ventana y retirar aria-hidden de .ventana. -->
+          <figure class="postal foto-emi" data-foto="emi-en-el-rio">
+            <div class="collage-frame custom-frame">
+              <div class="ventana" aria-hidden="true"></div>
+              <span class="collage-tape" aria-hidden="true"></span>
+            </div>
+            <figcaption>Río Negro</figcaption>
+          </figure>
+          <!-- Espacio emi-con-equipo: al cargar la foto de Emi con el equipo del lodge o comunidad local, insertar <img> dentro de .ventana y retirar aria-hidden de .ventana. -->
+          <figure class="postal foto-equipo" data-foto="emi-con-equipo">
+            <div class="collage-frame custom-frame">
+              <div class="ventana" aria-hidden="true"></div>
+              <span class="collage-tape" aria-hidden="true"></span>
+            </div>
+            <figcaption>Anavilhanas Jungle Lodge</figcaption>
+          </figure>
+        </div>
+        <div class="prosa">
+          <p class="rotulo">Mi experiencia en el Amazonas</p>
+          <h2 id="h-trayectoria">El Amazonas no lo conozco solamente como viajera</h2>
+          <p>Viví más de trece años en el Amazonas brasileño y durante once años trabajé en la gestión de Anavilhanas Jungle Lodge, un hotel de selva ubicado a orillas del río Negro.</p>
+          <p>Durante todos esos años tuve la oportunidad de conocer distintos rincones de la región, recorrer sus ríos, visitar comunidades, conocer diferentes propuestas de alojamiento y trabajar con profesionales del turismo local.</p>
+          <p>Conozco las particularidades del destino, su logística, las distancias y cómo cambia la experiencia según la época del año.</p>
+          <p>Y eso es lo que quiero aprovechar desde Andariz: recomendarte lugares y experiencias con conocimiento de causa, ayudarte a tomar buenas decisiones y organizar un viaje que realmente valga la pena.</p>
+          <p class="frase">Si hay un destino del que puedo hablar durante horas, ¡es el Amazonas!</p>
+          <p class="signature">Emi</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="formas" class="formas hoja borde bloque" aria-labelledby="h-formas">
+      <div class="ancho reparto">
+        <div class="introduccion">
+          <h2 id="h-formas">Hay muchas maneras de conocer el Amazonas</h2>
+          <p>No todos buscamos lo mismo cuando viajamos. Por suerte, el Amazonas tiene propuestas para distintos gustos, presupuestos y formas de viajar.</p>
+          <a class="button button-mustard trips-cta" href="https://wa.me/5493537327836?text=Hola%2C%20Emi.%0A%0AMe%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20Amazonas%20a%20mi%20medida." data-whatsapp="medida" target="_blank" rel="noopener noreferrer">Armemos tu experiencia. <span class="flecha" aria-hidden="true">→</span></a>
+        </div>
+        <div class="opciones">
+          <details class="way" open>
+            <summary>Hoteles de selva</summary>
+            <div><p>¿Te imaginás dormir en medio de la selva sin renunciar al confort? Hay hoteles con excelentes propuestas de alojamiento, gastronomía y excursiones. Te ayudo a elegir el indicado para vos.</p></div>
+          </details>
+          <details class="way">
+            <summary>Turismo de base comunitaria</summary>
+            <div><p>Una forma de conocer el Amazonas desde la vida cotidiana de sus habitantes. Alojarte en comunidades de ribereños, compartir sus costumbres y contribuir a la economía local.</p></div>
+          </details>
+          <details class="way">
+            <summary>Cruceros y expediciones fluviales</summary>
+            <div><p>Recorrer el Amazonas a bordo de una embarcación, dormir en el río y conocer distintos lugares durante la navegación. Hay propuestas con diferentes niveles de confort y aventura.</p></div>
+          </details>
+          <details class="way">
+            <summary>Naturaleza y aventura</summary>
+            <div><p>Caminatas por la selva, navegación en canoa, observación de fauna y expediciones para quienes buscan una experiencia más activa y un mayor contacto con la naturaleza.</p></div>
+          </details>
+          <details class="way">
+            <summary>Cultura y gastronomía</summary>
+            <div><p>Manaos merece unos días. Su historia, su arquitectura, sus mercados y su gastronomía son parte de un Amazonas que muchas veces queda fuera de los itinerarios tradicionales.</p></div>
+          </details>
+          <details class="way">
+            <summary>Más allá de Manaos</summary>
+            <div><p>Cascadas, playas de río, reservas naturales y otros rincones del Amazonas brasileño que vale la pena conocer si tenés algunos días más disponibles.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="epocas" class="epocas hoja borde bloque" aria-labelledby="h-epocas">
+      <div class="ancho">
+        <div class="cabecera-epocas">
+          <h2 id="h-epocas">¿Cuál es la mejor época para viajar al Amazonas?</h2>
+          <div class="prosa">
+            <p>Es una de las preguntas que más me hacen. Y mi respuesta siempre es la misma: depende de lo que quieras vivir allá.</p>
+            <p>En el Amazonas, el nivel de los ríos cambia muchísimo a lo largo del año. Tanto, que un mismo lugar puede parecer completamente diferente según el mes en que lo visites.</p>
+            <span class="motivo rio" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="estaciones">
+          <article>
+            <!-- Espacio crecida-selva-inundada: al cargar la foto de selva inundada (idealmente con canoa entre los árboles), insertar <img> dentro de .ventana y retirar aria-hidden de <figure> y .ventana. -->
+            <figure class="postal foto-estacion" data-foto="crecida-selva-inundada" aria-hidden="true">
+              <div class="collage-frame">
+                <div class="ventana" aria-hidden="true"></div>
+                <span class="collage-tape" aria-hidden="true"></span>
+              </div>
+            </figure>
+            <h3>Época de crecida</h3>
+            <p>Los ríos suben, parte de la selva queda inundada y podemos navegar en canoa entre los árboles. Es una experiencia increíble y muy característica del Amazonas.</p>
+          </article>
+          <article>
+            <!-- Espacio bajante-playas-arena-blanca: al cargar la foto de playas de arena blanca y paisajes descubiertos, insertar <img> dentro de .ventana y retirar aria-hidden de <figure> y .ventana. -->
+            <figure class="postal foto-estacion" data-foto="bajante-playas-arena-blanca" aria-hidden="true">
+              <div class="collage-frame">
+                <div class="ventana" aria-hidden="true"></div>
+                <span class="collage-tape" aria-hidden="true"></span>
+              </div>
+            </figure>
+            <h3>Época de bajante</h3>
+            <p>Aparecen las playas de arena blanca, quedan al descubierto nuevos senderos y cambia la dinámica de las excursiones.</p>
+          </article>
+        </div>
+        <p class="nota-rio">El Amazonas se puede visitar durante todo el año. Lo importante es entender qué ofrece cada época y elegir la que mejor se adapte a lo que estás buscando.</p>
+      </div>
+    </section>
+
+    <section id="pasos" class="pasos hoja borde bloque" aria-labelledby="h-pasos">
+      <div class="ancho reparto">
+        <div class="introduccion">
+          <p class="rotulo">Cómo organizamos tu viaje</p>
+          <h2 id="h-pasos">Armemos tu viaje al Amazonas</h2>
+          <span class="motivo conexion-personal" aria-hidden="true"></span>
+        </div>
+        <div>
+          <ol>
+            <li><h3>Conversemos</h3><p>Contame qué tenés ganas de conocer, con quién vas a viajar, cuántos días tenés disponibles y qué presupuesto manejás. Si todavía no lo tenés muy claro, no hay problema.</p></li>
+            <li><h3>Diseñamos tu viaje</h3><p>En función de lo que conversemos, te preparo una propuesta personalizada con alojamientos, experiencias y un recorrido pensado para vos.</p></li>
+            <li><h3>Ajustamos los detalles</h3><p>Revisamos la propuesta juntos y hacemos los ajustes necesarios hasta encontrar el viaje que mejor se adapte a lo que estás buscando.</p></li>
+            <li><h3>Nos ocupamos de las reservas</h3><p>Una vez definida la propuesta, desde Andariz coordinamos la contratación de los servicios acordados.</p></li>
+            <li><h3>¡Todo listo para viajar!</h3><p>Antes de tu salida, te comparto información práctica, recomendaciones sobre qué llevar y todo lo que necesitás saber para disfrutar de tu experiencia en el Amazonas.</p></li>
+          </ol>
+          <p class="pregunta">¿Empezamos a organizar tu viaje?</p>
+          <a class="text-link" href="https://wa.me/5493537327836?text=Hola%2C%20Emi.%0A%0AMe%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20Amazonas%20a%20mi%20medida." data-whatsapp="medida" target="_blank" rel="noopener noreferrer">Conversemos de tu viaje. <span class="flecha" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="viajeros" class="viajeros hoja borde bloque" aria-labelledby="h-viajeros" hidden>
+      <div class="ancho">
+        <h2 id="h-viajeros">El Amazonas contado por quienes ya lo vivieron</h2>
+        <p>Cada viajero vive el Amazonas de una manera diferente. Acá te compartimos algunas experiencias de quienes confiaron en Andariz para organizar su viaje.</p>
+        <div id="relatos" class="relatos"></div>
+      </div>
+    </section>
+    <!-- Cargar aquí únicamente testimonios autorizados para publicación:
+         [{ "autorizado": true, "nombre": "...", "procedencia": "...", "anio": 2026, "texto": "...", "fotos": [{ "src": "/assets/photos/...", "alt": "..." }] }] -->
+    <script type="application/json" id="datos-viajeros">[]</script>
+    <template id="plantilla-relato">
+      <article class="relato">
+        <div class="fotos-relato"></div>
+        <div>
+          <blockquote></blockquote>
+          <p class="firma-viajero"></p>
+        </div>
+      </article>
+    </template>
+    <template id="plantilla-foto-viajero">
+      <figure class="postal foto-viajero">
+        <div class="collage-frame">
+          <div class="ventana"></div>
+          <span class="collage-tape" aria-hidden="true"></span>
+        </div>
+      </figure>
+    </template>
+
+    <section id="contacto" class="cierre hoja borde bloque" aria-labelledby="h-contacto">
+      <div class="ancho cierre-grid">
+        <div>
+          <h2 id="h-contacto">¿Tenés ganas de conocer el Amazonas?</h2>
+          <span class="trazo" aria-hidden="true"></span>
+        </div>
+        <div class="prosa">
+          <p>No importa si ya tenés una idea del viaje que querés hacer o si recién estás empezando a descubrir el destino.</p>
+          <p>Contame qué tenés en mente y armemos juntos tu próxima experiencia en el Amazonas brasileño.</p>
+          <p class="signature">Emi</p>
+          <a class="button button-mustard" href="https://wa.me/5493537327836?text=Hola%2C%20Emi.%0A%0AMe%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20Amazonas%20a%20mi%20medida." data-whatsapp="medida" target="_blank" rel="noopener noreferrer">Hablemos de tu viaje. <span class="flecha" aria-hidden="true">→</span></a>
+          <span class="motivo pajaros" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer medida-footer">
+    <div class="ancho">
+      <a href="/" class="footer-brand" aria-label="Andariz Expediciones, inicio">
+        <span class="motif footer-isotipo" aria-hidden="true"></span>
+        <span class="motif footer-wordmark" aria-hidden="true"></span>
+      </a>
+      <div class="footer-links">
+        <a href="/amazonas-en-grupo">Amazonas en grupo</a>
+        <span aria-hidden="true">|</span>
+        <a href="#privacidad" data-dialog="privacy-dialog" aria-haspopup="dialog" aria-controls="privacy-dialog">Privacidad</a>
+        <span aria-hidden="true">|</span>
+        <a href="mailto:andarizexpediciones@gmail.com">Contacto</a>
+        <a class="whatsapp-icon" href="https://wa.me/5493537327836" target="_blank" rel="noopener noreferrer" aria-label="Abrir WhatsApp de Andariz (nueva pestaña)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.7 7.4L3 20.5l1.4-4.6A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.6 7.4c-.8 0-1 1.1-.7 2.2.7 2.6 3.1 5 5.7 5.5 1.1.2 2.1-.6 2.1-1.2 0-.4-1.7-1.3-2-1.1l-.7.8c-1.6-.6-3-1.8-3.5-3.3l.7-.7c.2-.3-.9-2.2-1.6-2.2Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+  </div>
+
+  <dialog id="emi-dialog" class="editorial-dialog" aria-labelledby="emi-dialog-title">
+    <button class="dialog-close" data-close aria-label="Cerrar historia"><span aria-hidden="true">×</span></button>
+    <div class="dialog-layout">
+      <div class="dialog-visual"><img src="/assets/photos/emi-amazonas.webp" alt="Emi en la Amazonía" width="977" height="1341" loading="lazy"><p class="handwritten">Un lugar que se convirtio en casa.</p></div>
+      <div class="dialog-body">
+        <p class="eyebrow">Mi historia</p><h2 id="emi-dialog-title">Hola, soy Emi.</h2>
+        <p>Soy Emilia, pero casi todos me dicen Emi. Soy cordobesa, estudié Turismo y desde chica me encanta conocer lugares. Entre los viajes con mi familia, los mapas que seguía con mi papá en las rutas y el globo terráqueo de mi abuela, fui descubriendo que había un mundo enorme que quería recorrer.</p>
+        <p>Cuando terminé de estudiar, me fui de mochilera por Sudamérica. Después llegó la Patagonia, donde trabajé como guía, y más tarde Brasil. Me fui con la idea de aprender portugués y lo que parecía un viaje por un tiempo terminó convirtiéndose en trece años de vida en la Amazonía.</p>
+        <p>Ahí crecí profesionalmente hasta ser gerente de un hotel de selva. Fueron años de recibir viajeros, organizar estadías, acompañar equipos y resolver los imprevistos que aparecen cuando trabajás en un lugar así.</p>
+        <p>Después de volver a Argentina y hacer la mochila una vez más, empecé a darle forma a algo propio. Quería juntar mi experiencia trabajando en turismo con mi manera de viajar y mis ganas de compartirla.</p>
+        <p><strong>Así nació Andariz.</strong> De todo ese recorrido y de la ilusión de seguir descubriendo lugares con otras personas.</p>
+        <a class="button button-burgundy" href="#contacto" data-contact="medida" aria-haspopup="dialog" aria-controls="contact-dialog">Conversemos <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="contact-dialog" class="editorial-dialog contact-dialog" aria-labelledby="contact-dialog-title">
+    <button class="dialog-close" data-close aria-label="Cerrar contacto"><span aria-hidden="true">×</span></button>
+    <div class="dialog-body">
+      <p class="eyebrow">Conversemos</p><h2 id="contact-dialog-title">¿Que viaje tenes<br>en mente?</h2>
+      <p>Contame un poquito y seguimos la charla por WhatsApp.</p>
+      <form id="contact-form" action="https://wa.me/5493537327836" method="get" target="_blank" rel="noopener noreferrer">
+        <label for="traveler-name">Tu nombre <span>(opcional)</span></label>
+        <input id="traveler-name" name="name" autocomplete="given-name" maxlength="80" placeholder="¿Cómo te llamás?">
+        <label for="travel-interest">Me gustaría saber más de...</label>
+        <select id="travel-interest" name="interest"><option value="general">Todavía estoy descubriendo</option><option value="egipto">Egipto en grupo</option><option value="amazonas">Amazonas en grupo</option><option value="medida" selected>Amazonas a mi medida</option></select>
+        <label for="travel-message">¿Algo que quieras contarme? <span>(opcional)</span></label>
+        <textarea id="travel-message" name="message" rows="3" maxlength="1500" placeholder="Tengo ganas de viajar... "></textarea>
+        <button type="submit" class="button button-burgundy">Seguir por WhatsApp <span aria-hidden="true">↗</span></button>
+        <p class="form-note">Se abrirá WhatsApp con tu mensaje preparado. Vos decidís cuándo enviarlo.</p>
+        <p id="contact-status" class="form-status" role="status"></p>
+      </form>
+      <a class="email-link" href="mailto:andarizexpediciones@gmail.com">Prefiero escribir por mail ↗</a>
+    </div>
+  </dialog>
+
+  <dialog id="privacy-dialog" class="editorial-dialog text-dialog" aria-labelledby="privacy-title">
+    <button class="dialog-close" data-close aria-label="Cerrar privacidad"><span aria-hidden="true">×</span></button>
+    <div class="dialog-body">
+      <p class="eyebrow">Tu información</p><h2 id="privacy-title">Privacidad</h2>
+      <p>Esta página no utiliza cookies de publicidad ni herramientas de seguimiento y no guarda las respuestas del formulario en una base de datos.</p>
+      <p>Lo que escribís se usa en tu navegador para preparar un mensaje. Al elegir “Seguir por WhatsApp” se abre ese servicio y el texto se comparte con él mediante el enlace. El mensaje a Andariz lo enviás vos desde WhatsApp. Si elegís el correo, se abre tu aplicación de mail.</p>
+      <p>Esos servicios y el proveedor de alojamiento pueden procesar datos técnicos de acuerdo con sus propias políticas. Evitá incluir información sensible en el mensaje inicial.</p>
+      <p>Para consultas sobre tus datos, escribí a <a href="mailto:andarizexpediciones@gmail.com">andarizexpediciones@gmail.com</a>.</p>
+    </div>
+  </dialog>
+
+  <dialog id="journal-dialog" class="editorial-dialog text-dialog" aria-labelledby="journal-title">
+    <button class="dialog-close" data-close aria-label="Cerrar bitácora"><span aria-hidden="true">×</span></button>
+    <div class="dialog-body">
+      <p class="eyebrow">Bitácora · Notas de Emi</p>
+      <h2 id="journal-title">Me deje tiempo<br>para la sorpresa.</h2>
+      <p>Cuando voy a un lugar investigo antes. Miro el mapa. Necesito saber dónde estoy parada. Entiendo cómo se llega y cuáles son las cosas que realmente me interesa conocer.</p>
+      <p>Pero no quiero llevar todo absolutamente cerrado. Me gusta sentarme a tomar un café y observar lo que pasa alrededor. Tener tiempo para quedarme un rato más donde estoy tranquila y disfrutando, conversar con alguien o cambiar de plan porque apareció algo que me dio curiosidad.</p>
+      <p>Muchos de mis mejores recuerdos vienen de esos momentos.</p>
+      <h3>Que el viaje siga siendo viaje despues del viaje.</h3>
+      <p>Cuando termina un viaje, me gustaría que quede algo. No solamente las fotos. Que quede conocimiento. Una amistad. Una conversación. Un sabor. Una pregunta. Una historia. Algo que meses después todavía aparezca.</p>
+      <p class="handwritten">Emi</p>
+    </div>
+  </dialog>
+
+  <noscript><p class="noscript-note">Podés recorrer Amazonas a tu medida y escribirnos por <a href="https://wa.me/5493537327836?text=Hola%2C%20Emi.%0A%0AMe%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre%20Amazonas%20a%20mi%20medida.">WhatsApp</a> o por <a href="mailto:andarizexpediciones@gmail.com">correo</a>.</p></noscript>
+</body>
+</html>

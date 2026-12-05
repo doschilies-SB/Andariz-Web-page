@@ -1,0 +1,813 @@
+@font-face {
+  font-family: "Ranberg Medida";
+  src: url("/assets/fonts/ranberg-web.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Reislust Medida";
+  src: url("/assets/fonts/reislust-web.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Estilos acotados a /amazonas-a-tu-medida. Reutiliza encabezado, pie, diálogos y recursos de marca compartidos. */
+.andariz-medida {
+  --papel: #ebe5d5;
+  --tinta: #231c17;
+  --oliva: #6b7958;
+  --bosque: #183018;
+  --vino: #7c1930;
+  --oro: #dea133;
+  --azul: #5c96a5;
+  --petroleo: #0e2a34;
+  --textura: url("/assets/brand/paper.webp");
+  --titular: "Ranberg Medida", "Ranberg Rounded Rough", Calistoga, Georgia, serif;
+  --maquina: "Courier New", Courier, monospace;
+  --nota: "Reislust Medida", Reislust, var(--titular);
+  --mano: Caveat, "Segoe Print", cursive;
+  margin: 0;
+  color: var(--tinta);
+  background: var(--papel);
+  font: 1rem/1.58 var(--maquina);
+}
+
+.andariz-medida .page {
+  max-width: 1600px;
+  overflow: clip;
+  container-type: normal;
+}
+.andariz-medida .page > header,
+.andariz-medida .page > main,
+.andariz-medida .page > footer {
+  --u: 1px;
+}
+
+.andariz-medida main :where(h1, h2, h3, p, ol, figure, blockquote) { margin: 0; }
+.andariz-medida [hidden] { display: none !important; }
+.andariz-medida :where(a, summary) { color: inherit; touch-action: manipulation; }
+.andariz-medida a { text-underline-offset: .25em; }
+.andariz-medida :where(a, summary, button):focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.andariz-medida ::selection { background: var(--oro); color: var(--tinta); }
+
+.andariz-medida .ancho {
+  width: min(calc(100% - clamp(2.5rem, 9vw, 9rem)), 76rem);
+  margin-inline: auto;
+  position: relative;
+  z-index: 3;
+}
+.andariz-medida .skip-link {
+  position: absolute;
+  z-index: 50;
+  top: .5rem;
+  left: .5rem;
+  transform: translateY(-220%);
+}
+.andariz-medida .skip-link:focus {
+  top: .5rem;
+  transform: none;
+}
+
+/* Encabezado compartido con Home y /viajes-en-grupo, preservando el corte de revista inferior */
+.andariz-medida .site-header {
+  position: relative;
+  height: 112px;
+  background: var(--papel);
+  background-image: none;
+  isolation: isolate;
+  font-family: var(--maquina);
+}
+.andariz-medida .site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--textura) center / 450px auto;
+  mix-blend-mode: multiply;
+  opacity: .22;
+  z-index: -1;
+  pointer-events: none;
+}
+.andariz-medida .brand { left: 48px; top: 15px; width: 214px; }
+.andariz-medida .brand img { height: 64px; object-fit: contain; }
+.andariz-medida .header-actions { top: 27px; right: 48px; gap: 12px; }
+.andariz-medida .header-social { gap: 10px; }
+.andariz-medida .social-link { width: 38px; height: 38px; }
+.andariz-medida .social-link svg { width: 32px; height: 32px; }
+.andariz-medida .site-header nav { top: 32px; right: 164px; width: 500px; padding: 0 14px 15px; }
+.andariz-medida .site-header nav a { font-size: 15px; min-height: 32px; }
+.andariz-medida .site-header nav::after { height: 2px; }
+
+/* Hojas, textura de papel y cortes irregulares reutilizando los SVG de la Home */
+.andariz-medida .hoja,
+.andariz-medida .indice {
+  background-color: var(--fondo, var(--papel));
+  position: relative;
+  isolation: isolate;
+}
+.andariz-medida .hoja::after,
+.andariz-medida .indice::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--textura) repeat 0 0 / 520px auto;
+  mix-blend-mode: multiply;
+  opacity: .16;
+  pointer-events: none;
+}
+.andariz-medida .borde::before,
+.andariz-medida .tapa::before,
+.andariz-medida .indice::before {
+  content: "";
+  position: absolute;
+  inset: -.85rem 0 auto;
+  height: 1rem;
+  z-index: 1;
+  background: var(--papel);
+  -webkit-mask: url("/assets/edges/story.svg") center bottom / 100% 100% no-repeat;
+  mask: url("/assets/edges/story.svg") center bottom / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.andariz-medida :is(.tapa, .trayectoria, .epocas, .viajeros, .cierre)::before {
+  inset: -1rem 0 auto;
+  height: 2.35rem;
+  background: var(--corte) center / 100% 100% no-repeat;
+  -webkit-mask: none;
+  mask: none;
+  pointer-events: none;
+}
+
+.andariz-medida .bloque { padding: clamp(3.4rem, 6.4vw, 6rem) 0; }
+.andariz-medida .hoja { scroll-margin-block-start: 1rem; }
+
+/* Tipografía editorial del cuerpo principal */
+.andariz-medida main :where(h1, h2, h3, .way summary) {
+  font-family: var(--titular);
+  font-weight: 400;
+}
+.andariz-medida main h2 {
+  font-size: clamp(2.6rem, 4.1vw, 4.25rem);
+  line-height: .99;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.andariz-medida main h3,
+.andariz-medida .way summary {
+  font-size: clamp(1.75rem, 2.35vw, 2.5rem);
+  line-height: 1.08;
+}
+.andariz-medida .prosa > p + p,
+.andariz-medida .introduccion > p:not(.rotulo) { margin-top: 1rem; }
+
+.andariz-medida .rotulo {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font: 400 clamp(.9rem, 1.3vw, 1.1rem)/1.35 var(--maquina);
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+.andariz-medida .rotulo::after {
+  content: "";
+  width: 4.4rem;
+  height: 1.5px;
+  background: currentColor;
+}
+.andariz-medida .rotulo + h2 { margin-top: 1.25rem; }
+.andariz-medida .signature {
+  font: 400 2.8rem/.95 var(--mano);
+  transform: rotate(-5deg);
+  width: fit-content;
+}
+.andariz-medida .frase {
+  font: 400 clamp(1.8rem, 2.65vw, 2.5rem)/1.07 var(--mano);
+}
+
+/* Enlaces y botones alineados a los equivalentes de la Home */
+.andariz-medida main :is(.text-link, .button.button-mustard) {
+  display: inline-flex;
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  justify-content: flex-start;
+  gap: clamp(.65rem, 1.45vw, 1.3rem);
+  min-height: 44px;
+  max-width: 100%;
+  margin-top: 1.45rem;
+  font: 400 clamp(1.05rem, 1.62vw, 1.4rem)/1.3 var(--maquina);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.andariz-medida main .text-link {
+  padding: .25rem 0 .5rem;
+}
+.andariz-medida main .text-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: .16rem;
+  background: var(--raya, var(--vino));
+  border-radius: 50%;
+  transform: rotate(-.6deg);
+}
+.andariz-medida main .text-link.custom-cta {
+  --raya: currentColor;
+}
+.andariz-medida main .button.button-mustard {
+  background: transparent;
+  clip-path: none;
+  width: fit-content;
+  height: auto;
+  color: var(--tinta);
+  font-weight: 700;
+  font-size: clamp(1rem, 1.55vw, 1.35rem);
+  padding: .65rem clamp(1.15rem, 2.4vw, 2.55rem);
+  min-height: 3.25rem;
+  transition: transform .2s ease;
+}
+.andariz-medida main .button.button-mustard:hover {
+  transform: translateY(-2px);
+}
+.andariz-medida main .button.button-mustard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--oro) var(--textura) center / 300px auto;
+  background-blend-mode: multiply;
+  clip-path: polygon(0 2%, 23% 0, 52% 2%, 81% 0, 100% 3%, 99% 43%, 100% 98%, 75% 100%, 42% 98%, 0 100%, 1% 60%);
+}
+.andariz-medida main .button.button-mustard.trips-cta::before {
+  clip-path: polygon(0 5%, 14% 0, 32% 4%, 55% 0, 78% 3%, 100% 0, 99% 38%, 100% 94%, 83% 100%, 61% 96%, 38% 100%, 15% 97%, 1% 100%, 0 55%);
+}
+.andariz-medida main :is(.text-link, .button.button-mustard) > .flecha {
+  display: inline-block;
+  flex: none;
+  font: 400 1.55em/.75 var(--maquina);
+}
+.andariz-medida main .button.button-mustard:focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 4px;
+}
+.andariz-medida .cierre .button.button-mustard:focus-visible {
+  outline-color: var(--papel);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .andariz-medida main .flecha { transition: transform .2s ease; }
+  .andariz-medida main :is(.text-link, .button.button-mustard):is(:hover, :focus-visible) .flecha {
+    transform: translateX(4px);
+  }
+}
+
+/* Portada oliva con signo Inmersión y marco custom-frame */
+.andariz-medida .tapa,
+.andariz-medida .viajeros {
+  --fondo: var(--oliva);
+  --corte: url("/assets/brand/edge-olive.svg");
+  color: var(--papel);
+}
+.andariz-medida .tapa-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+  gap: clamp(2.5rem, 6vw, 6.5rem);
+  align-items: center;
+  padding-block: clamp(2.75rem, 4.1vw, 4.15rem) clamp(3.5rem, 5.2vw, 5rem);
+}
+.andariz-medida main h1 {
+  margin: .95rem 0 1.2rem;
+  font-size: clamp(4rem, 6.9vw, 6.65rem);
+  line-height: .92;
+  letter-spacing: -.025em;
+}
+.andariz-medida main h1 span { display: block; }
+.andariz-medida .tapa-texto > p:not(.rotulo) {
+  max-width: 47ch;
+  font-size: clamp(1rem, 1.33vw, 1.15rem);
+  line-height: 1.46;
+}
+.andariz-medida .tapa-texto :is(p, .text-link) { color: #fff; }
+.andariz-medida .tapa-arte {
+  position: relative;
+  width: 95%;
+  margin: .75rem auto 0;
+  isolation: isolate;
+}
+
+/* Signos SVG originales de la marca */
+.andariz-medida .motivo {
+  display: block;
+  background-color: currentColor;
+  -webkit-mask: var(--signo) center / contain no-repeat;
+  mask: var(--signo) center / contain no-repeat;
+  pointer-events: none;
+}
+.andariz-medida .inmersion {
+  --signo: url("/assets/brand/immersion.svg");
+  position: absolute;
+  left: -5%;
+  top: -10%;
+  width: 23%;
+  aspect-ratio: 1;
+  color: var(--bosque);
+  transform: rotate(-12deg);
+}
+.andariz-medida .rio { --signo: url("/assets/brand/river.svg"); }
+.andariz-medida .pajaros { --signo: url("/assets/brand/birds.svg"); }
+.andariz-medida .conexion-personal {
+  --signo: url("/assets/brand/faces.svg");
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 2rem 0 0 .3rem;
+  color: var(--vino);
+  transform: rotate(-5deg);
+}
+
+/* Marcos de papel recortado y cinta adhesiva de la Home */
+.andariz-medida .postal {
+  --imagen-marco: url("/assets/brand/custom-frame.png");
+  --proporcion: 1.61;
+  --interior-y: 3.125%;
+  --interior-x: 1.94%;
+  --giro: -2.2deg;
+  --cinta-x: 66%;
+  --cinta-giro: 6deg;
+  margin: 0;
+  position: relative;
+}
+.andariz-medida .postal .collage-frame,
+.andariz-medida .postal .collage-frame.custom-frame {
+  position: relative;
+  isolation: isolate;
+  padding: 0;
+  aspect-ratio: var(--proporcion);
+  transform: rotate(var(--giro));
+  filter: drop-shadow(2px 4px 5px rgb(35 28 23 / .22));
+}
+.andariz-medida .postal .collage-frame::after,
+.andariz-medida .postal .collage-frame.custom-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--imagen-marco) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.andariz-medida .postal .ventana {
+  position: absolute;
+  inset: var(--interior-y) var(--interior-x);
+  background-color: #fff;
+  overflow: hidden;
+}
+.andariz-medida .ventana img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.andariz-medida .postal .collage-tape {
+  position: absolute;
+  z-index: 2;
+  left: var(--cinta-x);
+  top: 0;
+  width: 21%;
+  height: auto;
+  aspect-ratio: 131 / 28;
+  transform: translateY(-24%) rotate(var(--cinta-giro));
+  background: url("/assets/brand/collage-tape.png") center / contain no-repeat;
+  filter: drop-shadow(0 1px 2px rgb(35 28 23 / .22));
+  pointer-events: none;
+}
+.andariz-medida .postal figcaption {
+  position: relative;
+  z-index: 2;
+  width: fit-content;
+  max-width: 93%;
+  margin: .1rem .75rem 0 auto;
+  padding: .22rem .65rem;
+  color: var(--tinta);
+  background: var(--papel) var(--textura) center / 250px auto;
+  background-blend-mode: multiply;
+  font: 400 .875rem/1.32 var(--maquina);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  transform: rotate(-1deg);
+}
+.andariz-medida .foto-tapa figcaption { margin: -.75rem -.25rem 0 auto; }
+.andariz-medida :is(.foto-paisaje, .foto-estacion, .foto-viajero) {
+  --imagen-marco: url("/assets/brand/amazon-frame.png");
+  --proporcion: 1.89;
+  --interior-y: 3.64%;
+  --interior-x: 1.93%;
+}
+
+/* Índice de lectura */
+.andariz-medida .indice {
+  --fondo: var(--papel);
+  border-bottom: 1px solid rgb(35 28 23 / .28);
+}
+.andariz-medida .indice .ancho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1.15rem;
+}
+.andariz-medida .indice a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.4rem;
+  font-size: clamp(.91rem, 1.16vw, 1rem);
+  text-decoration: none;
+}
+.andariz-medida .indice a:hover { text-decoration: underline; }
+
+/* Propuesta y trayectoria */
+.andariz-medida .propuesta-grid,
+.andariz-medida .historia-grid,
+.andariz-medida .reparto,
+.andariz-medida .cabecera-epocas,
+.andariz-medida .cierre-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: clamp(2.5rem, 7vw, 7.5rem);
+  align-items: start;
+}
+.andariz-medida .propuesta h2 { color: var(--bosque); max-width: 12ch; }
+.andariz-medida .foto-paisaje {
+  --cinta-x: 15%;
+  --cinta-giro: -7deg;
+  width: 82%;
+  max-width: 23rem;
+  margin: 2.5rem 0 .5rem 1rem;
+}
+.andariz-medida .carta {
+  border-left: 1px solid rgb(35 28 23 / .32);
+  padding-left: clamp(1.4rem, 3vw, 3.2rem);
+}
+.andariz-medida .carta .frase { color: var(--vino); }
+
+.andariz-medida .trayectoria {
+  --fondo: var(--vino);
+  --corte: url("/assets/brand/edge-wine.svg");
+  color: var(--papel);
+}
+.andariz-medida .trayectoria .rotulo {
+  font: 400 clamp(1.05rem, 1.45vw, 1.32rem)/1.35 var(--nota);
+  letter-spacing: .04em;
+}
+.andariz-medida .trayectoria .rotulo::after {
+  background: var(--oro);
+  transform: rotate(-2deg);
+}
+.andariz-medida .historia-grid { align-items: center; }
+.andariz-medida .trayectoria h2 { margin-bottom: 1.35rem; }
+.andariz-medida .trayectoria .frase { color: var(--papel); }
+.andariz-medida .retratos { position: relative; padding: 1.25rem 1rem 9% 0; }
+.andariz-medida .foto-emi {
+  --proporcion: .85;
+  --giro: -3deg;
+  --interior-y: 1.94%;
+  --interior-x: 3.125%;
+  --cinta-x: 17%;
+  --cinta-giro: -8deg;
+  width: 77%;
+}
+/* El papel gira 90° alrededor de la ventana vertical manteniendo la orientación del retrato */
+.andariz-medida .foto-emi .collage-frame.custom-frame::after {
+  inset: 50% auto auto 50%;
+  width: calc(100% / var(--proporcion));
+  height: calc(100% * var(--proporcion));
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+.andariz-medida .foto-emi figcaption { margin-left: -.3rem; margin-right: auto; }
+.andariz-medida .foto-equipo {
+  --giro: 4deg;
+  width: 62%;
+  margin: -20% 0 0 auto;
+}
+.andariz-medida .foto-equipo figcaption { margin-top: .5rem; transform: rotate(2deg); }
+
+/* Seis formas de viajar */
+.andariz-medida .formas,
+.andariz-medida .pasos { --fondo: var(--papel); }
+.andariz-medida .introduccion h2 { color: var(--bosque); }
+.andariz-medida .introduccion > p { max-width: 42ch; }
+.andariz-medida .opciones { border-top: 2px solid var(--bosque); }
+.andariz-medida .way { border-bottom: 1px solid rgb(35 28 23 / .48); }
+.andariz-medida .way summary {
+  position: relative;
+  padding: 1.1rem 2.4rem 1.1rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+.andariz-medida .way summary::-webkit-details-marker { display: none; }
+.andariz-medida .way summary::after {
+  content: "+";
+  position: absolute;
+  right: .2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--vino);
+  font: 400 1.75rem/1 var(--maquina);
+}
+.andariz-medida .way[open] summary::after { content: "−"; }
+.andariz-medida .way[open] summary { color: var(--vino); }
+.andariz-medida .way p { padding: 0 1.5rem 1.15rem 0; }
+
+/* Crecida y bajante */
+.andariz-medida .epocas {
+  --fondo: var(--azul);
+  --corte: url("/assets/brand/edge-blue.svg");
+  color: var(--tinta);
+}
+.andariz-medida .cabecera-epocas .rio {
+  width: 6.5rem;
+  height: 3.2rem;
+  margin: 1.25rem .25rem 0 auto;
+  color: var(--petroleo);
+  transform: rotate(7deg);
+}
+.andariz-medida .estaciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  margin-top: 2.8rem;
+}
+.andariz-medida .foto-estacion {
+  --proporcion: 2.18;
+  --giro: -1.25deg;
+  --cinta-x: 14%;
+  --cinta-giro: -7deg;
+}
+.andariz-medida .estaciones article:nth-child(2) .postal {
+  --giro: 1.3deg;
+  --cinta-x: 69%;
+  --cinta-giro: 6deg;
+}
+.andariz-medida .estaciones h3 { margin: 1.4rem 0 .55rem; }
+.andariz-medida .nota-rio {
+  border-top: 1px solid rgb(14 42 52 / .42);
+  padding-top: 1.15rem;
+  margin-top: 2.1rem;
+  max-width: 84ch;
+}
+
+/* Cinco pasos */
+.andariz-medida .pasos ol { padding: 0; list-style: none; counter-reset: paso; }
+.andariz-medida .pasos li { counter-increment: paso; position: relative; padding: 0 0 1.2rem 3.6rem; }
+.andariz-medida .pasos li + li { padding-top: 1.2rem; border-top: 1px solid rgb(35 28 23 / .36); }
+.andariz-medida .pasos li::before {
+  content: counter(paso, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  font: 400 1.65rem/1.3 var(--mano);
+  color: var(--vino);
+}
+.andariz-medida .pasos li > p { margin-top: .55rem; }
+.andariz-medida .pregunta {
+  margin-top: 1.35rem;
+  font: 400 clamp(1.7rem, 2.8vw, 2.25rem)/1.12 var(--mano);
+  color: var(--vino);
+}
+.andariz-medida .pregunta + a { margin-top: .75rem; }
+
+/* Testimonios autorizados */
+.andariz-medida .viajeros p { color: #fff; }
+.andariz-medida .viajeros h2 { max-width: 22ch; margin-bottom: 1rem; }
+.andariz-medida .viajeros .ancho > p { max-width: 66ch; }
+.andariz-medida .relato {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 2rem;
+  align-items: center;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid currentColor;
+}
+.andariz-medida .fotos-relato { display: grid; gap: 1.3rem; }
+.andariz-medida .foto-viajero { --giro: -1.5deg; --cinta-x: 16%; --cinta-giro: -6deg; }
+.andariz-medida .relato blockquote { font: 400 2.1rem/1.2 var(--mano); }
+.andariz-medida .firma-viajero { margin-top: 1rem; }
+
+/* Cierre y pie compartido en petróleo */
+.andariz-medida .cierre,
+.andariz-medida .medida-footer {
+  --fondo: var(--petroleo);
+  --corte: url("/assets/brand/edge-dark.svg");
+  color: var(--papel);
+}
+.andariz-medida .cierre .trazo {
+  display: block;
+  width: 37%;
+  height: .4rem;
+  margin: 1.5rem 0 0 27%;
+  background: var(--oro);
+  transform: rotate(-5deg);
+  clip-path: polygon(0 35%, 10% 20%, 90% 0, 100% 40%, 88% 80%, 15% 100%);
+}
+.andariz-medida .cierre .prosa {
+  position: relative;
+  border-left: 1px solid rgb(235 229 213 / .62);
+  padding-left: clamp(1.4rem, 3vw, 3.2rem);
+}
+.andariz-medida .cierre .pajaros {
+  position: absolute;
+  right: 0;
+  bottom: .2rem;
+  width: clamp(3.5rem, 7vw, 6rem);
+  aspect-ratio: 121 / 108;
+  color: var(--azul);
+  transform: rotate(-9deg);
+}
+
+.andariz-medida .medida-footer {
+  height: auto;
+  min-height: 0;
+  padding: 0 0 1rem;
+  background: var(--petroleo);
+  color: var(--papel);
+}
+.andariz-medida .medida-footer::before { display: none; }
+.andariz-medida .medida-footer .ancho {
+  border-top: 1px solid rgb(235 229 213 / .5);
+  padding-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+.andariz-medida .medida-footer .footer-brand {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--papel);
+  text-decoration: none;
+}
+.andariz-medida .medida-footer .footer-isotipo { width: 28px; height: 28px; }
+.andariz-medida .medida-footer .footer-wordmark { width: 102px; height: 30px; }
+.andariz-medida .medida-footer .footer-links {
+  position: static;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.2rem;
+  margin-top: 0;
+  font-size: .92rem;
+}
+.andariz-medida .medida-footer .footer-links > a {
+  text-decoration: none;
+  padding-block: .35rem;
+}
+.andariz-medida .medida-footer .footer-links > a:hover { text-decoration: underline; }
+.andariz-medida .medida-footer .whatsapp-icon {
+  width: 32px;
+  height: 32px;
+  margin-left: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 1100px) {
+  .andariz-medida .brand { left: 36px; width: 190px; }
+  .andariz-medida .header-actions { right: 36px; }
+  .andariz-medida .site-header nav { right: 146px; width: 440px; }
+}
+
+@media (max-width: 760px) {
+  .andariz-medida .site-header { height: 94px; }
+  .andariz-medida .site-header:has(nav.is-open) { z-index: 30; }
+  .andariz-medida .brand { left: 20px; top: 16px; width: 142px; }
+  .andariz-medida .brand img { height: 44px; }
+  .andariz-medida .header-actions { top: 21px; right: 20px; gap: 10px; }
+  .andariz-medida .header-social { gap: 4px; }
+  .andariz-medida .social-link { width: 34px; height: 34px; }
+  .andariz-medida .social-link svg { width: 23px; height: 23px; }
+  .andariz-medida .menu-toggle {
+    display: flex;
+    position: static;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0 8px 4px;
+    border: 0;
+    background: none;
+    font-size: 14px;
+    min-height: 44px;
+  }
+  .andariz-medida .menu-lines {
+    width: 24px;
+    height: 13px;
+    border-top: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    position: relative;
+  }
+  .andariz-medida .menu-lines::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 5px;
+    height: 1px;
+    background: currentColor;
+  }
+  .andariz-medida .site-header nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 84px;
+    width: 100%;
+    padding: 20px 20px 24px;
+    background: var(--papel);
+    z-index: 40;
+    box-shadow: 0 7px 9px #231c1722;
+  }
+  .andariz-medida .site-header nav.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .andariz-medida .site-header nav a {
+    font-size: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #231c1733;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .andariz-medida .site-header nav::after { display: none; }
+
+  .andariz-medida .tapa-grid { grid-template-columns: 1fr; gap: 1.7rem; padding-block: 2.5rem 3.2rem; }
+  .andariz-medida main h1 { font-size: clamp(3.6rem, 13.4vw, 5.5rem); }
+  .andariz-medida .tapa-arte { width: 90%; max-width: 27rem; margin-top: 1.1rem; }
+  .andariz-medida .indice .ancho { justify-content: flex-start; gap: 0 1.15rem; padding-block: .4rem; }
+  .andariz-medida .indice a { min-height: 2.35rem; font-size: .88rem; }
+  .andariz-medida .propuesta-grid,
+  .andariz-medida .historia-grid,
+  .andariz-medida .reparto,
+  .andariz-medida .cabecera-epocas,
+  .andariz-medida .cierre-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+  .andariz-medida .propuesta-grid .col-titulo { display: contents; }
+  .andariz-medida .propuesta h2 { max-width: none; }
+  .andariz-medida .foto-paisaje { order: 1; width: 83%; margin: .3rem auto 0; }
+  .andariz-medida .carta { padding: 0; border: 0; }
+  .andariz-medida .historia-grid > .retratos {
+    order: 1;
+    width: 87%;
+    max-width: 25rem;
+    padding-bottom: 0;
+    margin-inline: auto;
+  }
+  .andariz-medida .foto-emi { --proporcion: .96; }
+  .andariz-medida .estaciones { margin-top: 2rem; }
+  .andariz-medida .pasos .introduccion {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    column-gap: .8rem;
+  }
+  .andariz-medida .pasos .rotulo { grid-column: 1 / -1; }
+  .andariz-medida .conexion-personal { width: 2.9rem; height: 2.9rem; margin: 0 .2rem .15rem 0; }
+  .andariz-medida .cierre .prosa { border: 0; padding: 0; }
+  .andariz-medida .cierre .trazo { width: 5rem; margin: .65rem 0 0 1.6rem; }
+  .andariz-medida .cierre .pajaros { position: static; width: 3rem; margin: 1.3rem .25rem 0 auto; }
+  .andariz-medida .medida-footer .footer-links { font-size: .84rem; gap: .5rem .9rem; }
+  .andariz-medida .medida-footer .footer-isotipo { width: 24px; height: 24px; }
+  .andariz-medida .medida-footer .footer-wordmark { width: 88px; height: 26px; }
+}
+
+@media (max-width: 540px) {
+  .andariz-medida .estaciones,
+  .andariz-medida .relato { grid-template-columns: 1fr; }
+  .andariz-medida .estaciones { gap: 2.4rem; }
+  .andariz-medida .pasos li { padding-left: 2.7rem; }
+  .andariz-medida .medida-footer .ancho { gap: .9rem; }
+  .andariz-medida .medida-footer .footer-links { gap: .45rem 1.15rem; }
+  .andariz-medida .medida-footer .footer-links > span[aria-hidden] { display: none; }
+}
+
+@media (max-width: 420px) {
+  .andariz-medida main :is(.text-link, .button.button-mustard) { white-space: normal; }
+}
+
+@media (max-width: 380px) {
+  .andariz-medida main h1 { font-size: clamp(3rem, 15.5vw, 3.8rem); }
+}
+
+@media print {
+  .andariz-medida nav,
+  .andariz-medida .skip-link,
+  .andariz-medida .header-actions { display: none; }
+  .andariz-medida .hoja { color: #000; background: #fff; }
+  .andariz-medida .postal,
+  .andariz-medida .estaciones article,
+  .andariz-medida li { break-inside: avoid; }
+}

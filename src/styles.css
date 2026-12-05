@@ -131,8 +131,8 @@
 .custom-showcase h2{position:relative;left:auto;top:auto;height:auto;border:0;padding:0;white-space:normal;font-size:calc(var(--u)*56);line-height:.88;letter-spacing:-.025em;margin-top:calc(var(--u)*10);color:var(--cream)}
 .custom-showcase h2>span{display:block}
 .custom-showcase .custom-copy>p:not(.eyebrow){position:relative;left:auto;top:auto;height:auto;border:0;padding:0;display:block;font-size:max(13px,calc(var(--u)*14.2));line-height:1.42;margin-top:calc(var(--u)*18);max-width:calc(var(--u)*435);color:var(--cream)}
-.custom-showcase .custom-cta{position:relative;left:auto;top:auto;height:auto;border:0;padding:0 0 calc(var(--u)*7);margin-top:calc(var(--u)*20);font-size:max(14px,calc(var(--u)*17));gap:calc(var(--u)*14);color:var(--cream)}
-.custom-showcase .custom-cta:after{left:0;bottom:0}
+.custom-showcase .custom-cta{position:relative;left:auto;top:auto;margin-top:calc(var(--u)*24)}
+.custom-showcase .custom-cta:focus-visible{outline-color:var(--cream)}
 @media(max-width:700px){
  .trips-showcase{min-height:0;padding:34px 20px 44px}
  .trips-showcase .trips-river{right:-3px;top:4px;width:78px;height:43px;opacity:.85}
@@ -162,7 +162,7 @@
  .custom-copy .eyebrow>span{width:43px}
  .custom-showcase h2{font-size:44px;line-height:.9;margin-top:10px}
  .custom-showcase .custom-copy>p:not(.eyebrow){font-size:14px;line-height:1.45;margin-top:14px;max-width:none}
- .custom-showcase .custom-cta{margin-top:16px;font-size:15px;min-height:44px}
+ .custom-showcase .custom-cta{margin-top:20px}
 }
 @media(max-width:360px){
  .hero-copy h1{font-size:59px}.hero-birds{width:78px;height:70px}.hero-copy>p{font-size:12px}.trips-heading h2{font-size:30px}.emi-copy{margin-left:40px}.emi-copy h2{font-size:46px}.emi-copy .text-link{font-size:12px}.trip-info h3,.egypt-card .trip-info h3{font-size:23px}.amazon-card .trip-info h3{font-size:21px}.trip-info>p,.amazon-card .trip-info>p{max-width:78%}.amazon-photo:after{right:7px;width:52px;height:52px;bottom:-37px}.card-symbol{right:9px;top:-12px;width:47px;height:47px}.contact-title h2{font-size:34px}.contact-birds{width:82px;height:74px;right:10px}.custom-section h2{font-size:26px}

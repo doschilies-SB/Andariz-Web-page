@@ -1,4 +1,5 @@
 import { buildWhatsAppUrl, siteConfig, interests, visualAssets, visualFocalPoints } from './config.js';
+import { initWhatsAppWidget } from './whatsapp-widget.js';
 
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
@@ -7,6 +8,7 @@ const contactForm = document.querySelector('#contact-form');
 const status = document.querySelector('#contact-status');
 const interestSelect = document.querySelector('#travel-interest');
 let returnFocus = null;
+const whatsAppWidget = initWhatsAppWidget();
 
 document.querySelectorAll('[data-visual-slot]').forEach((slot) => {
   const key = slot.dataset.visualSlot;
@@ -70,6 +72,7 @@ function openDialog(dialog, trigger) {
   if (currentDialog === dialog) return;
   if (currentDialog) currentDialog.close();
   closeMenu();
+  whatsAppWidget?.close();
   dialog.showModal();
   dialog.scrollTop = 0;
   dialog.querySelector('[data-close]')?.focus({ preventScroll: true });

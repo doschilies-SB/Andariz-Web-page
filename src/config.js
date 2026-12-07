@@ -47,3 +47,9 @@ export function buildWhatsAppUrl({ name = '', interest = 'general', message = ''
   const text = [greeting, request, message.trim()].filter(Boolean).join('\n\n');
   return `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(text)}`;
 }
+
+export function buildDirectWhatsAppUrl(message = '') {
+  const trimmed = String(message ?? '').trim();
+  const text = trimmed || 'Hola, Emi. Estoy pensando en viajar con Andariz y me gustaría consultarte.';
+  return `https://wa.me/${siteConfig.whatsapp}?text=${encodeURIComponent(text)}`;
+}

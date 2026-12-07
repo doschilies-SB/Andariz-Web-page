@@ -12,7 +12,7 @@ for (const file of ['index.html', 'viajes-en-grupo.html', 'amazonas-a-tu-medida.
   await cp(path.join(root, file), path.join(output, file), { recursive: true });
 }
 await mkdir(path.join(output, 'src'), { recursive: true });
-for (const file of ['styles.css', 'group-travel.css', 'trip-detail.css', 'amazonas-medida.css', 'main.js', 'group-travel.js', 'trip-detail.js', 'testimonios.js', 'config.js']) {
+for (const file of ['styles.css', 'group-travel.css', 'trip-detail.css', 'amazonas-medida.css', 'main.js', 'whatsapp-widget.js', 'group-travel.js', 'trip-detail.js', 'testimonios.js', 'config.js']) {
   await cp(path.join(root, 'src', file), path.join(output, 'src', file));
 }
 for (const trip of trips) {

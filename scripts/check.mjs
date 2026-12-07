@@ -17,6 +17,8 @@ const css = [
 ].join('\n');
 const errors = [];
 const resources = new Set([
+  '/assets/brand/whatsapp-float.png',
+  '/assets/photos/emi-portrait-800.webp',
   ...Object.values(visualAssets).filter(Boolean),
   ...trips.flatMap((trip) => Object.values(trip.photos).map((photo) => photo.src).filter(Boolean).map((src) => (src.startsWith('/') ? src : `/${src}`))),
   ...[...css.matchAll(/url\(['"]?(\/[^'"\)]+)['"]?\)/g)].map((m) => m[1]),
@@ -50,7 +52,7 @@ for (const resource of resources) {
   try { if (!(await stat(path.join(root, resource))).isFile()) throw new Error(); }
   catch { errors.push(`Falta el recurso ${resource}`); }
 }
-for (const file of ['src/main.js','src/group-travel.js','src/trip-detail.js','src/testimonios.js','src/config.js','src/trips.mjs','src/trip-template.mjs','scripts/build.mjs','scripts/serve.mjs']) {
+for (const file of ['src/main.js','src/whatsapp-widget.js','src/group-travel.js','src/trip-detail.js','src/testimonios.js','src/config.js','src/trips.mjs','src/trip-template.mjs','scripts/build.mjs','scripts/serve.mjs']) {
   try { execFileSync(process.execPath, ['--check', path.join(root, file)], { stdio:'pipe' }); }
   catch { errors.push(`Error de sintaxis en ${file}`); }
 }

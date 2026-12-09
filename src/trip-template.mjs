@@ -108,10 +108,13 @@ function practicalCard(entry) {
     const [title, text] = entry;
     return `<article><h3>${e(title)}</h3>${text ? `<p>${e(text)}</p>` : pending('Completar lugar, aeropuerto y horarios de encuentro.')}</article>`;
   }
+  const bodyHtml = entry.paragraphs?.length
+    ? paragraphs(entry.paragraphs)
+    : (entry.text ? `<p>${e(entry.text)}</p>` : '');
   const hotelsHtml = entry.hotels?.length
     ? `<ul class="practical-hotels">${entry.hotels.map((h) => `<li><span>${e(h.place)}:</span> <a href="${e(h.href)}" target="_blank" rel="noopener noreferrer">${e(h.name)} ↗</a></li>`).join('')}</ul>`
     : '';
-  return `<article><h3>${e(entry.title)}</h3>${entry.text ? `<p>${e(entry.text)}</p>` : ''}${hotelsHtml}${entry.note ? `<p class="practical-note">${e(entry.note)}</p>` : ''}</article>`;
+  return `<article><h3>${e(entry.title)}</h3>${bodyHtml}${hotelsHtml}${entry.note ? `<p class="practical-note">${e(entry.note)}</p>` : ''}</article>`;
 }
 
 function faq(question) {
@@ -204,7 +207,7 @@ export function renderTrip(trip) {
     ? paragraphs(trip.booking)
     : (trip.booking ? `<p>${e(trip.booking)}</p>` : '<p>Contame qué te gustaría saber y conversamos sobre esta propuesta.</p>');
   const confirmationHtml = trip.groupConfirmation
-    ? `<div class="group-confirmation"><h3>${e(trip.groupConfirmation.title)}</h3><p>${e(trip.groupConfirmation.text)}</p></div>`
+    ? `<div class="group-confirmation"><h3>${e(trip.groupConfirmation.title)}</h3>${trip.groupConfirmation.paragraphs?.length ? paragraphs(trip.groupConfirmation.paragraphs) : `<p>${e(trip.groupConfirmation.text)}</p>`}</div>`
     : '';
   const priceHeading = trip.price || trip.priceHeadline || 'Por completar';
   const priceBodyHtml = trip.priceParagraphs?.length

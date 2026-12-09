@@ -397,6 +397,39 @@
   transform: rotate(-1deg);
 }
 .andariz-medida .foto-tapa figcaption { margin: -.75rem -.25rem 0 auto; }
+.andariz-medida .postal figcaption .credito-foto {
+  display: block;
+  margin-top: .16rem;
+  font-size: .74rem;
+  line-height: 1.25;
+  letter-spacing: .015em;
+  text-transform: none;
+  color: rgb(35 28 23 / .82);
+}
+.andariz-medida .postal figcaption .credito-foto a,
+.andariz-medida .postal figcaption.credito-estacion a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-skip-ink: auto;
+}
+.andariz-medida .postal figcaption .credito-foto a:hover,
+.andariz-medida .postal figcaption.credito-estacion a:hover {
+  color: var(--vino);
+}
+.andariz-medida .postal figcaption.credito-estacion {
+  position: absolute;
+  right: .35rem;
+  bottom: -.62rem;
+  margin: 0;
+  padding: .16rem .55rem;
+  font-size: .74rem;
+  line-height: 1.25;
+  letter-spacing: .015em;
+  text-transform: none;
+  transform: rotate(-1deg);
+}
 .andariz-medida :is(.foto-paisaje, .foto-estacion, .foto-viajero) {
   --imagen-marco: url("/assets/brand/amazon-frame.png");
   --proporcion: 1.89;
@@ -548,7 +581,7 @@
   --cinta-x: 69%;
   --cinta-giro: 6deg;
 }
-.andariz-medida .estaciones h3 { margin: 1.4rem 0 .55rem; }
+.andariz-medida .estaciones h3 { margin: 1.65rem 0 .55rem; }
 .andariz-medida .nota-rio {
   border-top: 1px solid rgb(14 42 52 / .42);
   padding-top: 1.15rem;

@@ -16,6 +16,7 @@
   <link rel="preload" href="/assets/fonts/ranberg-web.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="/assets/fonts/reislust-web.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="/assets/fonts/caveat-latin.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/photos/medida-portada.webp" as="image" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="/src/styles.css">
   <link rel="stylesheet" href="/src/amazonas-medida.css">
   <script src="/src/main.js" type="module"></script>
@@ -58,13 +59,14 @@
         </div>
         <div class="tapa-arte">
           <span class="motivo inmersion" aria-hidden="true"></span>
-          <!-- Espacio portada-rio-negro: al cargar la foto propia del río Negro, insertar <img> dentro de .ventana con alt descriptivo, width y height, y retirar aria-hidden de .ventana. -->
           <figure class="postal foto-tapa" data-foto="portada-rio-negro">
             <div class="collage-frame custom-frame">
-              <div class="ventana" aria-hidden="true"></div>
+              <div class="ventana">
+                <img src="/assets/photos/medida-portada.webp" alt="Vista aérea del río Negro de aguas oscuras rodeado de selva amazónica, con una embarcación navegando y pequeños muelles sobre la orilla" width="1200" height="800" fetchpriority="high" decoding="async" style="object-position: 50% 62%">
+              </div>
               <span class="collage-tape" aria-hidden="true"></span>
             </div>
-            <figcaption>Río Negro, Brasil</figcaption>
+            <figcaption>Río Negro, Brasil<span class="credito-foto">By <a href="https://www.alexfisberg.com" target="_blank" rel="noopener noreferrer">Alex Fisberg</a></span></figcaption>
           </figure>
         </div>
       </div>
@@ -84,13 +86,14 @@
       <div class="ancho propuesta-grid">
         <div class="col-titulo">
           <h2 id="h-propuesta">¿Qué Amazonas querés conocer?</h2>
-          <!-- Espacio propuesta-amazonas: al cargar el segundo paisaje del Amazonas, insertar <img> dentro de .ventana con alt, width y height, y retirar aria-hidden de .ventana. -->
           <figure class="postal foto-paisaje" data-foto="propuesta-amazonas">
             <div class="collage-frame">
-              <div class="ventana" aria-hidden="true"></div>
+              <div class="ventana">
+                <img src="/assets/photos/medida-propuesta.webp" alt="Vista aérea de un recodo con playa de arena blanca en el Amazonas brasileño, con un barco de expedición y canoas sobre el río" width="1000" height="750" loading="lazy" decoding="async" style="object-position: 50% 62%">
+              </div>
               <span class="collage-tape" aria-hidden="true"></span>
             </div>
-            <figcaption>Amazonas brasileño</figcaption>
+            <figcaption>Amazonas brasileño<span class="credito-foto">By <a href="https://www.alexfisberg.com" target="_blank" rel="noopener noreferrer">Alex Fisberg</a></span></figcaption>
           </figure>
         </div>
         <div class="prosa carta">
@@ -107,18 +110,20 @@
     <section id="trayectoria" class="trayectoria hoja borde bloque" aria-labelledby="h-trayectoria">
       <div class="ancho historia-grid">
         <div class="retratos">
-          <!-- Espacio emi-en-el-rio: al cargar la foto vertical de Emi trabajando en la selva o navegando, insertar <img> dentro de .ventana y retirar aria-hidden de .ventana. -->
           <figure class="postal foto-emi" data-foto="emi-en-el-rio">
             <div class="collage-frame custom-frame">
-              <div class="ventana" aria-hidden="true"></div>
+              <div class="ventana">
+                <img src="/assets/photos/medida-rio-negro.webp" alt="Paisaje del río Negro serpenteando entre la selva amazónica con cerros en el horizonte bajo un cielo con nubes" width="1000" height="750" loading="lazy" decoding="async" style="object-position: 36% 50%">
+              </div>
               <span class="collage-tape" aria-hidden="true"></span>
             </div>
-            <figcaption>Río Negro</figcaption>
+            <figcaption>Río Negro<span class="credito-foto">By <a href="https://www.alexfisberg.com" target="_blank" rel="noopener noreferrer">Alex Fisberg</a></span></figcaption>
           </figure>
-          <!-- Espacio emi-con-equipo: al cargar la foto de Emi con el equipo del lodge o comunidad local, insertar <img> dentro de .ventana y retirar aria-hidden de .ventana. -->
           <figure class="postal foto-equipo" data-foto="emi-con-equipo">
             <div class="collage-frame custom-frame">
-              <div class="ventana" aria-hidden="true"></div>
+              <div class="ventana">
+                <img src="/assets/photos/medida-anavilhanas.webp" alt="Salón principal de madera y techo de paja en Anavilhanas Jungle Lodge, rodeado de vegetación de selva" width="1000" height="667" loading="lazy" decoding="async" style="object-position: 50% 56%">
+              </div>
               <span class="collage-tape" aria-hidden="true"></span>
             </div>
             <figcaption>Anavilhanas Jungle Lodge</figcaption>
@@ -185,21 +190,24 @@
         </div>
         <div class="estaciones">
           <article>
-            <!-- Espacio crecida-selva-inundada: al cargar la foto de selva inundada (idealmente con canoa entre los árboles), insertar <img> dentro de .ventana y retirar aria-hidden de <figure> y .ventana. -->
-            <figure class="postal foto-estacion" data-foto="crecida-selva-inundada" aria-hidden="true">
+            <figure class="postal foto-estacion" data-foto="crecida-selva-inundada">
               <div class="collage-frame">
-                <div class="ventana" aria-hidden="true"></div>
+                <div class="ventana">
+                  <img src="/assets/photos/medida-crecida.webp" alt="Proa de una canoa verde navegando entre los árboles reflejados en la selva inundada del Amazonas en época de crecida" width="1080" height="720" loading="lazy" decoding="async" style="object-position: 50% 68%">
+                </div>
                 <span class="collage-tape" aria-hidden="true"></span>
               </div>
+              <figcaption class="credito-estacion">By <a href="https://www.alexfisberg.com" target="_blank" rel="noopener noreferrer">Alex Fisberg</a></figcaption>
             </figure>
             <h3>Época de crecida</h3>
             <p>Los ríos suben, parte de la selva queda inundada y podemos navegar en canoa entre los árboles. Es una experiencia increíble y muy característica del Amazonas.</p>
           </article>
           <article>
-            <!-- Espacio bajante-playas-arena-blanca: al cargar la foto de playas de arena blanca y paisajes descubiertos, insertar <img> dentro de .ventana y retirar aria-hidden de <figure> y .ventana. -->
-            <figure class="postal foto-estacion" data-foto="bajante-playas-arena-blanca" aria-hidden="true">
+            <figure class="postal foto-estacion" data-foto="bajante-playas-arena-blanca">
               <div class="collage-frame">
-                <div class="ventana" aria-hidden="true"></div>
+                <div class="ventana">
+                  <img src="/assets/photos/medida-bajante.webp" alt="Playa de arena blanca descubierta en época de bajante en el Amazonas, con una sombrilla de colores reflejada en el agua calma" width="1080" height="1350" loading="lazy" decoding="async" style="object-position: 50% 47%">
+                </div>
                 <span class="collage-tape" aria-hidden="true"></span>
               </div>
             </figure>

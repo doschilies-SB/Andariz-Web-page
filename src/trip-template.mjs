@@ -5,6 +5,7 @@ export const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) =>
 }[char]));
 
 const e = escapeHtml;
+const serializeJsonLd = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
 const paragraphs = (items) => items.map((text) => `<p>${e(text)}</p>`).join('');
 const list = (items) => `<ul>${items.map((text) => `<li>${e(text)}</li>`).join('')}</ul>`;
 const pending = (text) => `<div class="pending"><span>Por completar</span><p>${e(text)}</p></div>`;
@@ -210,20 +211,98 @@ export function renderTrip(trip) {
     ? paragraphs(trip.priceParagraphs)
     : (trip.priceBasis ? `<p>${e(trip.priceBasis)}</p>` : '');
 
+  const pageTitle = trip.seoTitle || `${trip.name} en grupo · Andariz Expediciones`;
+  const pageDescription = trip.seoDescription || trip.subtitle;
+  const canonicalUrl = `${contact.siteUrl}/${trip.slug}`;
+  const heroSrc = trip.photos.hero?.src ? (trip.photos.hero.src.startsWith('/') ? trip.photos.hero.src : `/${trip.photos.hero.src}`) : '/assets/photos/amazon-canoe.webp';
+  const ogImage = `${contact.siteUrl}${heroSrc}`;
+  const faqAnswerText = (item) => [
+    ...(item.paragraphs || []),
+    item.a,
+    ...(item.items || []),
+    item.afterItems,
+    item.extra,
+  ].filter(Boolean).join(' ');
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'TouristTrip',
+        name: `${trip.name} en grupo`,
+        description: pageDescription,
+        url: canonicalUrl,
+        image: ogImage,
+        inLanguage: 'es-AR',
+        touristType: 'Viajeros en grupos reducidos desde Argentina',
+        ...(trip.startDate ? { departureTime: trip.startDate } : {}),
+        ...(trip.endDate ? { arrivalTime: trip.endDate } : {}),
+        provider: {
+          '@type': 'TravelAgency',
+          '@id': `${contact.siteUrl}/#organization`,
+          name: 'Andariz Expediciones',
+          url: `${contact.siteUrl}/`,
+        },
+        itinerary: {
+          '@type': 'ItemList',
+          itemListElement: (trip.places || []).map((place, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            item: {
+              '@type': 'Place',
+              name: place.label,
+              description: place.detail,
+            },
+          })),
+        },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${contact.siteUrl}/` },
+          { '@type': 'ListItem', position: 2, name: 'Viajes en grupo', item: `${contact.siteUrl}/viajes-en-grupo` },
+          { '@type': 'ListItem', position: 3, name: `${trip.name} en grupo`, item: canonicalUrl },
+        ],
+      },
+      ...(trip.faq?.length ? [{
+        '@type': 'FAQPage',
+        mainEntity: trip.faq.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faqAnswerText(item),
+          },
+        })),
+      }] : []),
+    ],
+  };
+
   return `<!doctype html>
 <html lang="es-AR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ebe5d5">
-  <meta name="robots" content="noindex,nofollow">
-  <title>${e(trip.name)} en grupo · Andariz Expediciones</title>
-  <meta name="description" content="${e(trip.subtitle)}">
+  <title>${e(pageTitle)}</title>
+  <meta name="description" content="${e(pageDescription)}">
+  <link rel="canonical" href="${e(canonicalUrl)}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="Andariz Expediciones">
+  <meta property="og:url" content="${e(canonicalUrl)}">
+  <meta property="og:title" content="${e(pageTitle)}">
+  <meta property="og:description" content="${e(pageDescription)}">
+  <meta property="og:image" content="${e(ogImage)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${e(pageTitle)}">
+  <meta name="twitter:description" content="${e(pageDescription)}">
+  <meta name="twitter:image" content="${e(ogImage)}">
   <link rel="icon" href="/assets/brand/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/ranberg-web.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="/assets/fonts/reislust-web.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/src/styles.css">
   <link rel="stylesheet" href="/src/trip-detail.css">
+  <script type="application/ld+json">${serializeJsonLd(structuredData)}</script>
   <script src="/src/main.js" type="module"></script>
   <script src="/src/trip-detail.js" defer></script>
 </head>

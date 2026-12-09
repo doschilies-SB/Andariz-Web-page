@@ -4,6 +4,7 @@ import { siteConfig } from './config.js';
 // Fotografías: agregar un archivo en assets/photos/ y su ruta absoluta desde la raíz en photos (ej. '/assets/photos/egipto-portada.webp').
 // Las fechas, servicios y condiciones se basan en los documentos provistos por Emi.
 export const contact = Object.freeze({
+  siteUrl: siteConfig.url,
   whatsapp: siteConfig.whatsapp,
   email: siteConfig.email,
   instagram: siteConfig.instagram,
@@ -16,6 +17,10 @@ export const trips = [
     slug: 'egipto-en-grupo',
     name: 'Egipto y Jordania',
     country: 'Egipto y Jordania',
+    seoTitle: 'Viaje a Egipto y Jordania en grupo 2027 · Andariz Expediciones',
+    seoDescription: 'Viaje en grupo a Egipto y Jordania desde Argentina con Emi (10 al 25 de abril de 2027): El Cairo, pirámides, crucero por el Nilo, Abu Simbel, Petra y Wadi Rum.',
+    startDate: '2027-04-10',
+    endDate: '2027-04-25',
     subtitle: 'Un viaje que tenía ganas de compartir con vos.',
     intro: 'Pirámides, templos, días de Nilo, Petra y una noche en el desierto de Wadi Rum. Te invito a descubrir dos países fascinantes.',
     note: 'Me dejé tiempo\npara la sorpresa.',
@@ -352,6 +357,10 @@ export const trips = [
     slug: 'amazonas-en-grupo',
     name: 'Amazonas',
     country: 'Brasil',
+    seoTitle: 'Viaje al Amazonas brasileño en grupo 2027 · Andariz Expediciones',
+    seoDescription: 'Viaje en grupo al Amazonas brasileño con Emi (5 al 12 de junio de 2027): Manaos, río Negro, cuatro noches en comunidad Tumbira y selva amazónica en grupo chico.',
+    startDate: '2027-06-05',
+    endDate: '2027-06-12',
     subtitle: 'Una invitación a conocer el Amazonas desde adentro.',
     intro: 'Ríos, selva y encuentros con su gente. Ocho días para compartir el lugar que fue mi casa durante más de trece años.',
     note: 'Hay lugares que se\nconocen compartiendo.',

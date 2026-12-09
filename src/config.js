@@ -1,6 +1,7 @@
 // Datos públicos. No colocar claves ni credenciales en este archivo.
 export const siteConfig = Object.freeze({
   brand: 'Andariz Expediciones',
+  url: 'https://www.andariz.com',
   whatsapp: '5493537327836',
   whatsappDisplay: '+54 9 3537 32-7836',
   email: 'andarizexpediciones@gmail.com',

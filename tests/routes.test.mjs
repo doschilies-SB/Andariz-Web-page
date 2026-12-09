@@ -17,6 +17,8 @@ test('La ruta raíz, /viajes-en-grupo y los detalles de viaje resuelven sus HTML
   assert.equal(path.basename(publicFile('/amazonas-en-grupo')), 'amazonas-en-grupo.html');
   assert.equal(path.basename(publicFile('/amazonas-en-grupo/')), 'amazonas-en-grupo.html');
   assert.equal(path.basename(publicFile('/amazonas-en-grupo.html')), 'amazonas-en-grupo.html');
+  assert.equal(path.basename(publicFile('/robots.txt')), 'robots.txt');
+  assert.equal(path.basename(publicFile('/sitemap.xml')), 'sitemap.xml');
 });
 
 test('Las rutas inexistentes o fuera del sitio devuelven null', () => {

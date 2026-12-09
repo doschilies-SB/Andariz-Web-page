@@ -2,7 +2,7 @@ import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-import { visualAssets } from '../src/config.js';
+import { siteConfig, visualAssets } from '../src/config.js';
 import { trips } from '../src/trips.mjs';
 import { renderTrip } from '../src/trip-template.mjs';
 
@@ -47,7 +47,25 @@ for (const { name: page, html } of pageEntries) {
     if (!/\bwidth=/.test(match[1]) || !/\bheight=/.test(match[1])) errors.push(`Imagen sin dimensiones en ${page}.`);
   }
   if (/Thakhi|lorem ipsum|\bTODO:\s|example\.com/i.test(html)) errors.push(`Hay contenido provisional en ${page}.`);
+  if (/<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html)) errors.push(`Bloqueo SEO noindex detectado en ${page}.`);
+  const canonical = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/i);
+  if (!canonical || !canonical[1].startsWith(`${siteConfig.url}/`)) errors.push(`Falta o es inválida la URL canónica en ${page}.`);
+  const ogImg = html.match(/<meta\s+property="og:image"\s+content="([^"]+)"/i);
+  if (!ogImg || !ogImg[1].startsWith(`${siteConfig.url}/`)) errors.push(`og:image debe ser URL absoluta de ${siteConfig.url} en ${page}.`);
+  const jsonLdMatches = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+  if (!jsonLdMatches.length) errors.push(`Falta JSON-LD en ${page}.`);
+  for (const jm of jsonLdMatches) {
+    try { JSON.parse(jm[1]); } catch { errors.push(`JSON-LD inválido en ${page}.`); }
+  }
 }
+const sitemapXml = await readFile(path.join(root, 'sitemap.xml'), 'utf8').catch(() => '');
+if (!sitemapXml.includes('<urlset')) errors.push('Falta sitemap.xml válido.');
+for (const route of routePaths) {
+  const expectedLoc = `<loc>${siteConfig.url}${route}</loc>`;
+  if (!sitemapXml.includes(expectedLoc)) errors.push(`Falta ${expectedLoc} en sitemap.xml.`);
+}
+const robotsTxt = await readFile(path.join(root, 'robots.txt'), 'utf8').catch(() => '');
+if (!robotsTxt.includes(`Sitemap: ${siteConfig.url}/sitemap.xml`)) errors.push('Falta declaración Sitemap en robots.txt.');
 for (const resource of resources) {
   try { if (!(await stat(path.join(root, resource))).isFile()) throw new Error(); }
   catch { errors.push(`Falta el recurso ${resource}`); }

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getTripBySlug, trips } from '../src/trips.mjs';
 import { renderTrip } from '../src/trip-template.mjs';
+import { renderSitemap } from '../src/sitemap.mjs';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const production = process.argv.includes('--production');
@@ -25,7 +26,7 @@ export function publicFile(pathname) {
   if (decoded.includes('\0') || decoded.includes('\\')) return null;
   const normalized = decoded.length > 1 && decoded.endsWith('/') ? decoded.slice(0, -1) : decoded;
   const target = routeMap.get(normalized) ?? normalized;
-  if (!/^\/(?:index\.html|viajes-en-grupo\.html|amazonas-a-tu-medida\.html|egipto-en-grupo\.html|amazonas-en-grupo\.html|404\.html|robots\.txt|sitemap\.xml|(?:src|assets)\/[^\0]+)$/.test(target)) return null;
+  if (!/^\/(?:index\.html|viajes-en-grupo\.html|amazonas-a-tu-medida\.html|egipto-en-grupo\.html|amazonas-en-grupo\.html|404\.html|robots\.txt|sitemap\.xml|llms\.txt|(?:src|assets)\/[^\0]+)$/.test(target)) return null;
   const full = path.resolve(root, `.${target}`);
   if (!full.startsWith(root + path.sep)) return null;
   return full;
@@ -42,6 +43,11 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         const html = renderTrip(generatedTrip);
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
         res.end(req.method === 'HEAD' ? undefined : html);
+        return;
+      }
+      if (!production && path.basename(file) === 'sitemap.xml') {
+        res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff' });
+        res.end(req.method === 'HEAD' ? undefined : renderSitemap());
         return;
       }
       if (!(await stat(file)).isFile()) throw new Error('not found');

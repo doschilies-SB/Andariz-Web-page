@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { siteConfig, visualAssets } from '../src/config.js';
 import { trips } from '../src/trips.mjs';
 import { renderTrip } from '../src/trip-template.mjs';
+import { renderSitemap } from '../src/sitemap.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const staticPages = ['index.html', 'viajes-en-grupo.html', 'amazonas-a-tu-medida.html'];
@@ -58,7 +59,7 @@ for (const { name: page, html } of pageEntries) {
     try { JSON.parse(jm[1]); } catch { errors.push(`JSON-LD inválido en ${page}.`); }
   }
 }
-const sitemapXml = await readFile(path.join(root, 'sitemap.xml'), 'utf8').catch(() => '');
+const sitemapXml = renderSitemap();
 if (!sitemapXml.includes('<urlset')) errors.push('Falta sitemap.xml válido.');
 for (const route of routePaths) {
   const expectedLoc = `<loc>${siteConfig.url}${route}</loc>`;
@@ -66,11 +67,13 @@ for (const route of routePaths) {
 }
 const robotsTxt = await readFile(path.join(root, 'robots.txt'), 'utf8').catch(() => '');
 if (!robotsTxt.includes(`Sitemap: ${siteConfig.url}/sitemap.xml`)) errors.push('Falta declaración Sitemap en robots.txt.');
+const llmsTxt = await readFile(path.join(root, 'llms.txt'), 'utf8').catch(() => '');
+if (!llmsTxt.includes(siteConfig.url)) errors.push('Falta llms.txt válido.');
 for (const resource of resources) {
   try { if (!(await stat(path.join(root, resource))).isFile()) throw new Error(); }
   catch { errors.push(`Falta el recurso ${resource}`); }
 }
-for (const file of ['src/main.js','src/whatsapp-widget.js','src/group-travel.js','src/trip-detail.js','src/testimonios.js','src/config.js','src/trips.mjs','src/trip-template.mjs','scripts/build.mjs','scripts/serve.mjs']) {
+for (const file of ['src/main.js','src/whatsapp-widget.js','src/group-travel.js','src/trip-detail.js','src/testimonios.js','src/config.js','src/trips.mjs','src/trip-template.mjs','src/sitemap.mjs','scripts/build.mjs','scripts/serve.mjs']) {
   try { execFileSync(process.execPath, ['--check', path.join(root, file)], { stdio:'pipe' }); }
   catch { errors.push(`Error de sintaxis en ${file}`); }
 }

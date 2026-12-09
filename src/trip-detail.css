@@ -509,7 +509,9 @@ html:has(.trip-page) { scroll-padding-top: 90px; }
 .trip-page .site-footer { height: auto; min-height: 0; background: var(--petrol); color: var(--cream); padding: 0 0 25px; font-family: var(--mono); }
 .trip-page .site-footer:before { display: none; }
 .trip-page .site-footer .wrap { border-top: 1px solid #ebe5d566; padding-top: 20px; display: flex; justify-content: space-between; gap: 20px; align-items: center; font-size: 14px; }
+.trip-page .site-footer .footer-identity { position: static; left: auto; top: auto; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
 .trip-page .site-footer .footer-brand { position: static; left: auto; top: auto; display: inline-flex; align-items: center; gap: 10px; color: var(--cream); text-decoration: none; }
+.trip-page .site-footer .footer-credit { padding-left: 14px; font-size: 12px; }
 .trip-page .site-footer .footer-isotipo { position: relative; display: block; width: 28px; height: 28px; }
 .trip-page .site-footer .footer-wordmark { position: relative; display: block; width: 100px; height: 30px; }
 .trip-page .footer-meta { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }

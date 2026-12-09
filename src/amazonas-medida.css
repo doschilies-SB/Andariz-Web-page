@@ -674,6 +674,15 @@
   justify-content: space-between;
   gap: 1rem 1.5rem;
 }
+.andariz-medida .medida-footer .footer-identity {
+  position: static;
+  left: auto;
+  top: auto;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
 .andariz-medida .medida-footer .footer-brand {
   position: static;
   display: inline-flex;
@@ -681,6 +690,10 @@
   gap: 10px;
   color: var(--papel);
   text-decoration: none;
+}
+.andariz-medida .medida-footer .footer-credit {
+  padding-left: 14px;
+  font-size: 12px;
 }
 .andariz-medida .medida-footer .footer-isotipo { width: 28px; height: 28px; }
 .andariz-medida .medida-footer .footer-wordmark { width: 102px; height: 30px; }

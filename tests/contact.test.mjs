@@ -8,7 +8,7 @@ test('La consulta mantiene tildes, saltos y caracteres reservados en un único m
   assert.equal(url.pathname, '/5493537327836');
   assert.equal([...url.searchParams].length, 1);
   assert.match(url.searchParams.get('text'), /María & José/);
-  assert.match(url.searchParams.get('text'), /Egipto en grupo/);
+  assert.match(url.searchParams.get('text'), /Egipto y Jordania en grupo/);
   assert.match(url.searchParams.get('text'), /¿Fechas\? 2 personas \+ un amigo\nGracias #viaje/);
   assert.equal(url.hash, '');
 });

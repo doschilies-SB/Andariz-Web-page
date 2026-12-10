@@ -10,7 +10,7 @@ export const siteConfig = Object.freeze({
 });
 
 export const interests = Object.freeze({
-  egipto: 'Egipto en grupo',
+  egipto: 'Egipto y Jordania en grupo',
   amazonas: 'Amazonas en grupo',
   medida: 'Amazonas a mi medida',
   general: 'Todavía estoy descubriendo',
